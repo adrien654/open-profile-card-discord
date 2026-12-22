@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "start": "node scripts/start.mjs",
     "dev": "node dev/server.mjs",
     "setup": "node scripts/setup-cloudflare.mjs",
     "check": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler/check",

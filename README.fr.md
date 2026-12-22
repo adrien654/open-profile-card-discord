@@ -51,6 +51,15 @@ Votre carte se trouve à l’adresse de votre site, prête à être partagée. P
 
 Taille maximale : 5 Mo par image, 12 Mo par son, 20 Mo par vidéo, 60 Mo au total. Les grandes photos sont réduites automatiquement.
 
+## Essayer d’abord sur votre ordinateur
+
+1. Installez [Node.js](https://nodejs.org) (22.13 ou plus récent).
+2. Téléchargez le zip de la [dernière version](https://github.com/adrien654/open-profile-card-discord/releases/latest) et extrayez-le.
+3. Windows : double-cliquez sur `start-windows.cmd`. Mac ou Linux : lancez `sh start-mac-linux.sh`.
+4. Choisissez un mot de passe. Votre navigateur ouvre le tableau de bord.
+
+Une carte lancée ainsi n’est visible que sur votre ordinateur. Pour la partager, mettez-la en ligne avec le bouton ci-dessus.
+
 ## Les cadres
 
 46 cadres de photo et 22 cadres de carte, chacun avec sa lumière, ses particules et ses mouvements. Ils s’arrêtent sur les appareils lents et pour les visiteurs qui demandent moins d’animations.

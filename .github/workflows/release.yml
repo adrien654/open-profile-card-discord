@@ -1,0 +1,23 @@
+# Pushing a tag such as v1.0.0 publishes a release with a ready-to-use zip.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      REPO: ${{ github.repository }}
+      TAG: ${{ github.ref_name }}
+    steps:
+      - name: Get the project at this tag
+        run: |
+          gh api "repos/$REPO/tarball/$TAG" > src.tgz
+          mkdir "open-profile-card-$TAG"
+          tar -xzf src.tgz -C "open-profile-card-$TAG" --strip-components=1
+          zip -qr "open-profile-card-$TAG.zip" "open-profile-card-$TAG" -x '*/.github/*'
+      - name: Publish
+        run: gh release create "$TAG" "open-profile-card-$TAG.zip" --repo "$REPO" --title "$TAG" --notes-file "open-profile-card-$TAG/docs/releases/$TAG.md"

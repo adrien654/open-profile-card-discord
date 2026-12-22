@@ -50,6 +50,15 @@ Your card is at your site's address, ready to share. To edit it later, add `/adm
 
 Pictures can be 5 MB, sounds 12 MB and videos 20 MB, with 60 MB in total. Large photos are reduced automatically.
 
+## Try it on your computer first
+
+1. Install [Node.js](https://nodejs.org) (22.13 or later).
+2. Download the zip of the [latest release](https://github.com/adrien654/open-profile-card-discord/releases/latest) and extract it.
+3. Windows: double-click `start-windows.cmd`. Mac or Linux: run `sh start-mac-linux.sh`.
+4. Choose a password. Your browser opens the dashboard.
+
+A card started this way is only visible on your computer. To share it, put it online with the button above.
+
 ## Frames
 
 46 picture frames and 22 card frames, each with its own light, particles and movement. They stop on slow devices and for visitors who ask for less motion.
