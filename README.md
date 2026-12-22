@@ -1,21 +1,27 @@
-# Open Profile Card
+# Profile Card for Discord: free, open-source bio link page
 
-A self-hosted profile card for your Discord, your bio link or your own domain, with a full dashboard to customize it.
-No framework, no build step, no tracking. It runs on Cloudflare's free plan, or locally with Node.js.
+**Open Profile Card** is a free, self-hosted profile card for your Discord profile, your link in bio or your own domain,
+with a full no-code dashboard to customize it: animated 3D frames, effects, music with synced lyrics and 24 templates.
+An open-source alternative to hosted bio link pages, with no ads, no tracking and no subscription.
+No framework, no build step. It runs on Cloudflare's free plan, or locally with Node.js.
+
+[![Licence: GPL-3.0](https://img.shields.io/github/license/adrien654/profile-card-discord)](LICENSE)
+[![Latest release](https://img.shields.io/github/v/release/adrien654/profile-card-discord)](https://github.com/adrien654/profile-card-discord/releases/latest)
+[![Stars](https://img.shields.io/github/stars/adrien654/profile-card-discord?style=social)](https://github.com/adrien654/profile-card-discord/stargazers)
 
 *[Version française](README.fr.md)*
 
-![Dashboard with live preview](docs/dashboard.jpg)
+![Discord profile card dashboard with live preview](docs/dashboard.jpg)
 
 | | | |
 |---|---|---|
-| ![Purple card with a starry frame](docs/card-1.jpg) | ![Pink card with sakura frames](docs/card-2.jpg) | ![Terminal-style card](docs/card-3.jpg) |
+| ![Purple Discord profile card with a starry animated frame](docs/card-1.jpg) | ![Pink profile card with sakura frames](docs/card-2.jpg) | ![Terminal-style bio link card](docs/card-3.jpg) |
 
-## Get your own card (no coding, about 10 minutes)
+## Create your Discord profile card (no coding, about 10 minutes)
 
 You need two free accounts: [GitHub](https://github.com/signup) and [Cloudflare](https://dash.cloudflare.com/sign-up). Nothing to install.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/open-profile-card-discord)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/profile-card-discord)
 
 1. Click the button above and sign in to Cloudflare.
 
@@ -53,7 +59,7 @@ Pictures can be 5 MB, sounds 12 MB and videos 20 MB, with 60 MB in total. Large 
 ## Try it on your computer first
 
 1. Install [Node.js](https://nodejs.org) (22.13 or later).
-2. Download the zip of the [latest release](https://github.com/adrien654/open-profile-card-discord/releases/latest) and extract it.
+2. Download the zip of the [latest release](https://github.com/adrien654/profile-card-discord/releases/latest) and extract it.
 3. Windows: double-click `start-windows.cmd`. Mac or Linux: run `sh start-mac-linux.sh`.
 4. Choose a password. Your browser opens the dashboard.
 
@@ -63,9 +69,9 @@ A card started this way is only visible on your computer. To share it, put it on
 
 46 picture frames and 22 card frames, modelled in 3D and animated, each with its own light and particles. They stop on slow devices and for visitors who ask for less motion.
 
-![The 46 picture frames](docs/frames.jpg)
+![The 46 animated profile picture frames](docs/frames.jpg)
 
-![The 22 card frames](docs/card-frames.jpg)
+![The 22 animated card frames](docs/card-frames.jpg)
 
 ## The dashboard
 

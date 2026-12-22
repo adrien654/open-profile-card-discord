@@ -15,7 +15,7 @@
     "node": ">=22.13"
   },
   "version": "1.1.0",
-  "description": "A self-hosted, highly customizable profile card with a dashboard in 15 languages.",
+  "description": "Free, open-source, self-hosted profile card for Discord and bio links, with animated 3D frames, effects, music and a no-code dashboard in 15 languages.",
   "license": "GPL-3.0-only",
   "cloudflare": {
     "bindings": {
@@ -27,5 +27,21 @@
       }
     }
   },
-  "repository": "github:adrien654/open-profile-card-discord"
+  "repository": "github:adrien654/profile-card-discord",
+  "keywords": [
+    "discord",
+    "discord-profile",
+    "profile-card",
+    "bio-link",
+    "link-in-bio",
+    "linktree-alternative",
+    "personal-page",
+    "self-hosted",
+    "cloudflare-workers",
+    "cloudflare-d1",
+    "no-code",
+    "open-source"
+  ],
+  "homepage": "https://github.com/adrien654/profile-card-discord#readme",
+  "bugs": "https://github.com/adrien654/profile-card-discord/issues"
 }

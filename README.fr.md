@@ -1,8 +1,13 @@
-# Open Profile Card
+# Carte de profil Discord : page de lien en bio gratuite et open source
 
-Une carte de profil à héberger soi-même, pour votre Discord, votre lien de bio ou votre domaine, avec un tableau de bord
-complet pour la personnaliser. Sans framework, sans compilation, sans pistage. Elle tourne sur l’offre gratuite de Cloudflare,
-ou en local avec Node.js.
+**Open Profile Card** est une carte de profil gratuite à héberger soi-même, pour votre profil Discord, votre lien en bio ou
+votre propre domaine, avec un tableau de bord complet sans code pour la personnaliser : cadres 3D animés, effets, musique avec
+paroles synchronisées et 24 modèles. Une alternative open source aux pages de liens hébergées, sans publicité, sans pistage et
+sans abonnement. Sans framework, sans compilation. Elle tourne sur l’offre gratuite de Cloudflare, ou en local avec Node.js.
+
+[![Licence : GPL-3.0](https://img.shields.io/github/license/adrien654/profile-card-discord)](LICENSE)
+[![Dernière version](https://img.shields.io/github/v/release/adrien654/profile-card-discord)](https://github.com/adrien654/profile-card-discord/releases/latest)
+[![Étoiles](https://img.shields.io/github/stars/adrien654/profile-card-discord?style=social)](https://github.com/adrien654/profile-card-discord/stargazers)
 
 *[English version](README.md)*
 
@@ -12,11 +17,11 @@ ou en local avec Node.js.
 |---|---|---|
 | ![Carte violette avec cadre étoilé](docs/card-1.jpg) | ![Carte rose avec cadres de sakura](docs/card-2.jpg) | ![Carte façon terminal](docs/card-3.jpg) |
 
-## Obtenir votre carte (sans rien coder, environ 10 minutes)
+## Créer votre carte de profil Discord (sans rien coder, environ 10 minutes)
 
 Il faut deux comptes gratuits : [GitHub](https://github.com/signup) et [Cloudflare](https://dash.cloudflare.com/sign-up). Rien à installer.
 
-[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/open-profile-card-discord)
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/profile-card-discord)
 
 1. Cliquez sur le bouton ci-dessus et connectez-vous à Cloudflare.
 
@@ -54,7 +59,7 @@ Taille maximale : 5 Mo par image, 12 Mo par son, 20 Mo par vidéo, 60 Mo au tota
 ## Essayer d’abord sur votre ordinateur
 
 1. Installez [Node.js](https://nodejs.org) (22.13 ou plus récent).
-2. Téléchargez le zip de la [dernière version](https://github.com/adrien654/open-profile-card-discord/releases/latest) et extrayez-le.
+2. Téléchargez le zip de la [dernière version](https://github.com/adrien654/profile-card-discord/releases/latest) et extrayez-le.
 3. Windows : double-cliquez sur `start-windows.cmd`. Mac ou Linux : lancez `sh start-mac-linux.sh`.
 4. Choisissez un mot de passe. Votre navigateur ouvre le tableau de bord.
 
