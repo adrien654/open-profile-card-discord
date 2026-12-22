@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/crm.css">
+<script src="/js/theme.js"></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="side">
+    <div class="side-brand"><span class="mark" aria-hidden="true">◆</span><div><strong id="brand-name">Card</strong></div></div>
+    <nav class="side-nav" id="nav" aria-label="Sections"></nav>
+    <div class="side-lang"><select class="select lang-select lang-top" aria-label="Interface language" translate="no"></select></div>
+    <div class="side-foot"><a id="public-url" href="#" target="_blank" rel="noopener"></a><button class="icon-btn" type="button" data-act="logout" id="logout" aria-label="Sign out" title="Sign out"></button></div>
+  </aside>
+  <div class="work">
+    <header class="topbar">
+      <div class="crumbs"><strong id="crumb">Overview</strong></div>
+      <div class="find" role="search">
+        <input id="find" class="input" type="search" placeholder="Search… (Ctrl+K)" autocomplete="off" spellcheck="false" aria-label="Search for a setting" aria-controls="find-list" aria-expanded="false">
+        <div class="find-list" id="find-list" role="listbox" aria-label="Settings found" hidden></div>
+      </div>
+      <span class="spacer"></span>
+      <div class="history" role="group" aria-label="History">
+        <button class="icon-btn" type="button" id="undo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)" disabled></button>
+        <button class="icon-btn" type="button" id="redo" aria-label="Redo (Ctrl+Y)" title="Redo (Ctrl+Y)" disabled></button>
+      </div>
+      <span class="save-state" id="save-state" data-s="ok" aria-live="polite">Saved</span>
+      <button class="btn btn-sm" type="button" id="copy-url" aria-label="Copy link" title="Copy link"><span class="btn-label">Copy link</span></button>
+      <a class="btn btn-sm btn-primary" id="open-page" href="#" target="_blank" rel="noopener" aria-label="Open the card" title="Open the card"><span class="btn-label">Open the card</span></a>
+      <button class="theme-toggle" type="button"></button>
+    </header>
+    <section class="panel" id="panel" aria-live="off"><p class="hint">Loading…</p></section>
+  </div>
+  <aside class="preview" id="preview" aria-label="Live preview">
+    <div class="pv-bar">
+      <span class="label">Live preview</span>
+      <div class="seg" role="group" aria-label="Preview size">
+        <button type="button" data-device="desktop" aria-pressed="true" aria-label="Computer" id="dev-desktop"></button>
+        <button type="button" data-device="phone" aria-pressed="false" aria-label="Phone" id="dev-phone"></button>
+      </div>
+      <button class="btn btn-sm" type="button" id="replay" aria-label="Replay the entrance" title="Replay the entrance"></button>
+      <button class="icon-btn pv-close" type="button" id="pv-close" aria-label="Close the preview"></button>
+    </div>
+    <div class="pv-wrap" id="pv-wrap"><iframe class="pv-frame" id="frame" title="Card preview" src="/profile?preview=1"></iframe></div>
+  </aside>
+  <button class="btn btn-primary pv-open" type="button" id="pv-open">Preview</button>
+</div>
+
+<dialog class="sheet" id="picker" aria-labelledby="picker-title">
+  <div class="sheet-head"><h2 id="picker-title">Choose a media file</h2><button class="icon-btn" type="button" data-close aria-label="Close"></button></div>
+  <div class="sheet-body" id="picker-body"></div>
+</dialog>
+<script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

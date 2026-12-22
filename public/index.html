@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Access</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/css/app.css">
+<script src="/js/theme.js"></script>
+</head>
+<body>
+<button class="theme-toggle" type="button"></button>
+<span class="logo" aria-hidden="true">◆</span>
+<select class="lang-select lang-gate" aria-label="Interface language" translate="no"></select>
+<main class="gate">
+  <div class="gate-bg" aria-hidden="true"></div>
+  <form class="gate-form" id="gate" novalidate>
+    <div class="gate-head">
+      <h1>Private access</h1>
+      <div class="title-line" aria-hidden="true"></div>
+    </div>
+    <p class="gate-lead">Enter the password to manage your card.</p>
+    <div class="form-field" id="field">
+      <label for="pw">Password</label>
+      <div class="pw-wrap masked" id="pw-wrap">
+        <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus spellcheck="false">
+        <span class="pw-mask" id="pw-mask" aria-hidden="true"></span>
+        <button class="pw-eye" type="button" id="pw-eye" aria-label="Show password" aria-pressed="false" title="Show password">
+          <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <svg class="eye-shut" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.3 3.2M6.6 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2M3 3l18 18"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="gate-actions"><button class="btn-submit" type="submit" id="go">Enter</button><button class="link-btn" type="button" id="forgot">Forgot your password?</button></div>
+    <p class="msg" id="msg" role="alert"></p>
+  </form>
+  <form class="gate-form" id="reset" novalidate hidden>
+    <div class="gate-head"><h1>Forgotten password</h1></div>
+    <div data-step="ask">
+      <p class="gate-lead">A confirmation code will be sent to your confirmation e-mail address.</p>
+      <div class="gate-actions"><button class="btn-submit" type="submit">Send the code</button><button class="link-btn" type="button" data-back>Back</button></div>
+    </div>
+    <div data-step="code" hidden>
+      <p class="gate-lead">Code sent. It is valid for 15 minutes. Remember to check your spam folder.</p>
+      <div class="form-field"><label for="rs-code">Code received by e-mail</label><input id="rs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" spellcheck="false"></div>
+      <div class="form-field"><label for="rs-new">New password</label><input id="rs-new" type="password" autocomplete="new-password" minlength="12"></div>
+      <div class="form-field"><label for="rs-again">Confirm the new password</label><input id="rs-again" type="password" autocomplete="new-password" minlength="12"></div>
+      <div class="gate-actions"><button class="btn-submit" type="submit">Change the password</button><button class="link-btn" type="button" data-back>Undo</button></div>
+    </div>
+    <p class="msg" id="rs-msg" role="alert"></p>
+  </form>
+</main>
+<script type="module" src="/js/gate.js"></script>
+</body>
+</html>

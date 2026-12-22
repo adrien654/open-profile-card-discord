@@ -1,0 +1,133 @@
+# Open Profile Card
+
+A self-hosted profile card for your Discord, your bio link or your own domain, with a full dashboard to customize it.
+No framework, no build step, no tracking. It runs on Cloudflare's free plan, or locally with Node.js.
+
+*[Version française](README.fr.md)*
+
+| | |
+|---|---|
+| ![Purple card with bunny ears and a status](docs/card-1.jpg) | ![Pink card with sakura frames](docs/card-2.jpg) |
+| ![Terminal-style card](docs/card-3.jpg) | ![Dashboard](docs/dashboard.jpg) |
+
+## Get your own card (no coding, about 10 minutes)
+
+You need two free accounts: [GitHub](https://github.com/signup) and [Cloudflare](https://dash.cloudflare.com/sign-up). Nothing to install.
+
+[![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/open-profile-card-discord)
+
+1. Click the button above and sign in to Cloudflare.
+2. Connect your GitHub account when asked. Cloudflare puts a copy of this project in it.
+3. Give your site a short name: it becomes part of its address.
+4. In `OWNER_PASSWORD`, choose a password of **10 characters or more** and keep it somewhere safe. Leave the rest as suggested.
+5. Start the deployment and wait for it to finish, then open the address ending in `.workers.dev`.
+6. Type your password, and customize your card. Everything is saved as you go.
+
+Your card is at your site's address, ready to share. To edit it later, add `/admin` at the end of that address.
+
+**If something goes wrong**
+
+| Problem | What to do |
+|---|---|
+| "Access not set up" | The password is missing or shorter than 10 characters. Set it as explained below. |
+| Forgotten password, or password to change | In Cloudflare, open your Worker, then its settings, find the `OWNER_PASSWORD` secret under variables and secrets, and give it a new value. |
+| The page says it cannot be found | Wait a few minutes: a new address is not always ready at once. |
+| I want my own domain name | Add the domain to Cloudflare, then add it as a custom domain in your Worker's settings. |
+
+Pictures can be 5 MB, sounds 12 MB and videos 20 MB, with 60 MB in total. Large photos are reduced automatically.
+
+## What you can change
+
+- **Identity**: picture, name, bio, badges, pronouns, location, local time, Discord-style status
+- **Frames**: 23 animated picture frames, 11 card frames, 11 picture shapes, or your own frame image
+- **Card**: size, corners, spacing, fonts (25), colours, border, shadow, banner, liquid glass and other materials
+- **Animations**: entrance, movement, name and bio effects, welcome screen, browser tab
+- **Effects**: moving border, reflections, ambience, particles (including any emoji), click and cursor effects
+- **Background**: gradients, image, video, patterns
+- **Music**: your own tracks with synced lyrics, or a Spotify playlist with covers
+- **Long page**: about, gallery, skills, projects, FAQ, contact, polls, quizzes
+- **Tools**: 24 templates, automatic backups, undo/redo, live preview, search, custom CSS, JSON export and import
+
+Visitors who ask for less motion get a still card, and slow devices automatically get a lighter one.
+
+## Languages
+
+The dashboard is available in 15 languages: English, Français, Español, Deutsch, Italiano, Português, Nederlands,
+Polski, Türkçe, Русский, العربية, हिन्दी, 简体中文, 日本語, 한국어. The fixed texts of the card follow the visitor's language, or the one you choose.
+
+The translations have not all been checked by native speakers: corrections are welcome (see [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+## For developers
+
+### Run it on your computer
+
+You need [Node.js](https://nodejs.org) 22.13 or later.
+
+```sh
+cp .dev.vars.example .dev.vars
+npm run dev
+```
+
+Write a password of 10 characters or more in `.dev.vars` first, then open <http://localhost:8787/admin>. Data stays in `.dev-data/`.
+
+### Put it online from a terminal
+
+```sh
+npm run setup
+```
+
+The script signs you in to Cloudflare, creates the database, asks for a domain (optional) and a password, then publishes the
+site. It can be run again safely. Later updates: `npm run deploy`.
+
+It writes your database ID and domain in `wrangler.toml`. If you publish your own copy of this repository, leave that file out
+of your commits.
+
+### Optional: bigger files with R2
+
+By default, files are kept in the database. With Cloudflare R2, sounds can be 15 MB and videos 30 MB. R2 is free up to 10 GB, but
+Cloudflare asks for a payment method on file. Turn it on in the Cloudflare dashboard, uncomment the `r2_buckets` block in
+`wrangler.toml` and deploy. Files sent before stay available.
+
+### Optional: forgotten password by e-mail
+
+Turn on Email Routing for your domain in Cloudflare, uncomment the `send_email` and `MAIL_FROM` lines in `wrangler.toml`,
+then run `npx wrangler secret put CONFIRM_EMAILS` with your verified address, and deploy.
+
+### Optional: Spotify
+
+Paste a playlist, album or track link in **Music**. The list with covers works without a key: titles come from the preview
+tags of Spotify's public pages, 30 tracks at most. With an app from the
+[Spotify dashboard](https://developer.spotify.com/dashboard), add its keys to read up to 50 tracks through the official API,
+when Spotify allows it:
+
+```sh
+npx wrangler secret put SPOTIFY_CLIENT_ID
+npx wrangler secret put SPOTIFY_CLIENT_SECRET
+```
+
+If neither works, the card shows Spotify's official player.
+
+## How it is built
+
+| Path | Role |
+|---|---|
+| `src/worker.js` | Server: sign-in, saving, uploads, views, polls, Spotify |
+| `public/js/schema.js` | Every option, its default value and its validation, shared by server and browser |
+| `public/js/render.js` | Draws the card |
+| `public/js/effects.js`, `extras.js`, `particles.js`, `frames.js`, `liquid.js` | Animations, effects and frames |
+| `public/js/dashboard.js` | The dashboard |
+| `public/js/i18n.js`, `public/i18n/` | Translations |
+| `dev/server.mjs` | Local server without dependencies |
+| `migrations/` | Database tables |
+
+## Privacy and security
+
+- One owner, one password. Passwords changed from the dashboard are stored as a PBKDF2 hash.
+- Views are counted with a salted hash that is deleted after two days. No cookies for visitors.
+- A strict Content Security Policy limits what the page can load. Fonts come from Google Fonts, and covers from Spotify.
+
+To report a vulnerability, use the repository's private **Security › Report a vulnerability** form rather than a public issue.
+
+## Licence
+
+[GPL-3.0](LICENSE). Not affiliated with Discord, Spotify or Cloudflare.

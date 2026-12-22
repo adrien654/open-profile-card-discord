@@ -1,0 +1,40 @@
+# Cloudflare Worker + static assets (free plan).
+# The "Deploy to Cloudflare" button and "npm run setup" both fill in what is needed.
+name = "card-discord"
+main = "src/worker.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+# Your own domain (must already be on your Cloudflare account). Keep it before the first [section].
+# routes = [{ pattern = "example.com", custom_domain = true }]
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+run_worker_first = ["/", "/admin", "/dashboard"]
+
+# Placeholder ID: replaced by the one of your own database during installation.
+[[d1_databases]]
+binding = "DB"
+database_name = "card-discord"
+database_id = "00000000-0000-0000-0000-000000000000"
+migrations_dir = "migrations"
+
+# Optional: bigger files with R2. Without it, files are kept in the database.
+# R2 is free up to 10 GB, but Cloudflare asks for a payment method to turn it on.
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "card-discord-media"
+
+# Optional: confirmation e-mails (forgotten password), through Cloudflare Email Routing.
+# Uncomment both blocks, then add the CONFIRM_EMAILS secret.
+# [[send_email]]
+# name = "MAILER"
+# [vars]
+# MAIL_FROM = "noreply@example.com"
+
+# Secrets are never written here:
+#   OWNER_PASSWORD                              dashboard password, 10 characters or more
+#   CONFIRM_EMAILS                              optional, comma separated
+#   SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET    optional

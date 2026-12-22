@@ -1,0 +1,30 @@
+{
+  "name": "open-profile-card",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/server.mjs",
+    "setup": "node scripts/setup-cloudflare.mjs",
+    "check": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler/check",
+    "db:migrate:remote": "npx --yes wrangler@4 d1 migrations apply DB --remote",
+    "deploy": "npm run db:migrate:remote && npx --yes wrangler@4 deploy",
+    "i18n": "node scripts/check-i18n.mjs"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "version": "1.0.0",
+  "description": "A self-hosted, highly customizable profile card with a dashboard in 15 languages.",
+  "license": "GPL-3.0-only",
+  "cloudflare": {
+    "bindings": {
+      "OWNER_PASSWORD": {
+        "description": "Choose the password of your dashboard: **10 characters or more**. Keep it somewhere safe, you will need it to edit your card."
+      },
+      "DB": {
+        "description": "Your card, settings and pictures are kept in this database. You can leave the suggested name."
+      }
+    }
+  },
+  "repository": "github:adrien654/open-profile-card-discord"
+}
