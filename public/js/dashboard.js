@@ -4,6 +4,7 @@ import { TEMPLATES, applyTemplate, ownBackground } from './templates.js';
 import { animateTitle } from './tabtitle.js';
 import { PARTICLE_COLORS } from './particles.js';
 import { frameThumb, cardFrameThumb } from './frames.js';
+import { stillAura, startAura } from './aura.js';
 import { tr, lang, translateDom, initI18n, langSelect, LANGS } from './i18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -440,6 +441,7 @@ P.frames = () => {
   return `<h1>Frames</h1><p class="hint">Decorate your profile picture and your card.</p>
   <div class="group"><h2>Picture frame</h2><p class="hint">Drawn for a round picture; they also work with the other shapes.</p>${tiles('fx.frame', OPTIONS.frame, (v, l) => `${frameThumb(v)}<span>${esc(l)}</span>`)}
     ${f.frameMedia ? '<p class="notice">Your imported image is used instead. Remove it to go back to the frames above.</p>' : f.frame !== 'none' ? tint('frameColor', 'Main colour') : ''}</div>
+  <div class="group"><h2>Frame effects</h2>${tiles('fx.frameFx', OPTIONS.frameFx)}</div>
   <div class="group"><h2>Your own frame</h2><p class="hint">A square image with a transparent background (PNG, WebP or animated GIF). The picture fills the middle 60%.</p>${picker('fx.frameMedia', 'image', 'Import')}</div>
   <div class="group"><h2>Profile picture shape</h2>${tiles('card.avatarShape', OPTIONS.avatarShape, (v, l) => `<span class="av" style="${avStyle[v]}"></span><span>${esc(l)}</span>`)}</div>
   <div class="group"><h2>Card frame</h2>${tiles('fx.cardFrame', OPTIONS.cardFrame, (v, l) => `${cardFrameThumb(v)}<span>${esc(l)}</span>`)}
@@ -649,6 +651,7 @@ function renderPanel() {
   el.scrollTo({ top: y, behavior: 'instant' });
   if (S.panel === 'music') checkSpotifyApi();
   $('panel').querySelectorAll('.lang-select').forEach(langSelect);
+  thumbs();
   tabDemo();
 }
 // Live sample of the animated tab title (Onglet du navigateur).
@@ -683,6 +686,23 @@ async function checkSpotifyApi() {
     ? 'Spotify key not set up on the server: the card shows Spotify’s official player. See the README to add it.'
     : res.status === 400 ? 'Episodes and podcasts: the card shows Spotify’s official player.'
       : `${res.j.error || 'Spotify list unavailable.'} The card shows Spotify’s official player in the meantime.`;
+}
+// Frame thumbnails: painted when they come into view, alive under the mouse.
+let thumbWatch = null;
+function thumbs() {
+  thumbWatch?.disconnect();
+  const list = $('panel').querySelectorAll('.pf-aura');
+  if (!list.length) return;
+  const opt = (c) => (c.dataset.auraCard ? { card: { m: 12, radius: 9 } } : {});
+  const key = (c) => c.dataset.auraCard || c.dataset.aura;
+  thumbWatch = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { thumbWatch.unobserve(x.target); stillAura(x.target, key(x.target), opt(x.target)); } }));
+  list.forEach((c) => {
+    thumbWatch.observe(c);
+    let stop = null;
+    const tile = c.closest('.tile');
+    tile.addEventListener('pointerenter', () => { const live = c.cloneNode(); c.after(live); c.style.visibility = 'hidden'; stop = startAura(live, key(c), opt(c)); });
+    tile.addEventListener('pointerleave', () => { stop?.(); c.style.visibility = ''; });
+  });
 }
 let enterTimer = 0;
 function enterPanel() {

@@ -6,10 +6,11 @@ ou en local avec Node.js.
 
 *[English version](README.md)*
 
-| | |
-|---|---|
-| ![Carte violette avec oreilles de lapin et statut](docs/card-1.jpg) | ![Carte rose avec cadres de sakura](docs/card-2.jpg) |
-| ![Carte façon terminal](docs/card-3.jpg) | ![Tableau de bord](docs/dashboard.jpg) |
+![Tableau de bord avec aperçu en direct](docs/dashboard.jpg)
+
+| | | |
+|---|---|---|
+| ![Carte violette avec cadre étoilé](docs/card-1.jpg) | ![Carte rose avec cadres de sakura](docs/card-2.jpg) | ![Carte façon terminal](docs/card-3.jpg) |
 
 ## Obtenir votre carte (sans rien coder, environ 10 minutes)
 
@@ -18,11 +19,24 @@ Il faut deux comptes gratuits : [GitHub](https://github.com/signup) et [Cloudfla
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/open-profile-card-discord)
 
 1. Cliquez sur le bouton ci-dessus et connectez-vous à Cloudflare.
+
+   <img src="docs/install-1.jpg" width="560" alt="Le bouton Deploy to Cloudflare dans cette page">
+
 2. Reliez votre compte GitHub quand c’est demandé. Cloudflare y dépose une copie du projet.
 3. Donnez un nom court à votre site : il fera partie de son adresse.
 4. Dans `OWNER_PASSWORD`, choisissez un mot de passe de **10 caractères ou plus** et notez-le. Laissez le reste tel quel.
 5. Lancez le déploiement, attendez la fin, puis ouvrez l’adresse qui se termine par `.workers.dev`.
-6. Entrez votre mot de passe et personnalisez votre carte. Tout s’enregistre au fur et à mesure.
+6. Entrez le mot de passe que vous avez choisi. Il n’y en a pas par défaut.
+
+   <img src="docs/install-2.jpg" width="560" alt="Page de connexion qui demande le mot de passe">
+
+7. Personnalisez votre carte : les choix à gauche, l’aperçu en direct à droite. La langue se change en bas du menu. Tout s’enregistre au fur et à mesure.
+
+   <img src="docs/install-3.jpg" width="560" alt="Tableau de bord, page Identité, avec l’aperçu">
+
+8. Cliquez sur **Ouvrir la carte** : elle est en ligne.
+
+   <img src="docs/install-4.jpg" width="560" alt="La carte terminée">
 
 Votre carte se trouve à l’adresse de votre site, prête à être partagée. Pour la modifier plus tard, ajoutez `/admin` à la fin.
 
@@ -37,10 +51,26 @@ Votre carte se trouve à l’adresse de votre site, prête à être partagée. P
 
 Taille maximale : 5 Mo par image, 12 Mo par son, 20 Mo par vidéo, 60 Mo au total. Les grandes photos sont réduites automatiquement.
 
+## Les cadres
+
+46 cadres de photo et 22 cadres de carte, chacun avec sa lumière, ses particules et ses mouvements. Ils s’arrêtent sur les appareils lents et pour les visiteurs qui demandent moins d’animations.
+
+![Les 46 cadres de photo](docs/frames.jpg)
+
+![Les 22 cadres de carte](docs/card-frames.jpg)
+
+## Le tableau de bord
+
+| Modèles | Style de la carte |
+|---|---|
+| ![Page Modèles](docs/crm-templates.jpg) | ![Page Style de la carte](docs/crm-style.jpg) |
+| **Effets** | **Fond et particules** |
+| ![Page Effets](docs/crm-effects.jpg) | ![Page Fond et particules](docs/crm-background.jpg) |
+
 ## Ce que vous pouvez modifier
 
 - **Identité** : photo, pseudo, bio, badges, pronoms, lieu, heure locale, statut façon Discord
-- **Cadres** : 23 cadres de photo animés, 11 cadres de carte, 11 formes de photo, ou votre propre image de cadre
+- **Cadres** : 46 cadres de photo animés, 22 cadres de carte, 11 formes de photo, ou votre propre image de cadre
 - **Carte** : taille, coins, espacements, polices (25), couleurs, bordure, ombre, bannière, verre liquide et autres matières
 - **Animations** : apparition, mouvement, pseudo, bio, écran d’accueil, onglet du navigateur
 - **Effets** : contour animé, reflets, ambiance, particules (y compris l’emoji de votre choix), clic et curseur

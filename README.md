@@ -5,10 +5,11 @@ No framework, no build step, no tracking. It runs on Cloudflare's free plan, or 
 
 *[Version française](README.fr.md)*
 
-| | |
-|---|---|
-| ![Purple card with bunny ears and a status](docs/card-1.jpg) | ![Pink card with sakura frames](docs/card-2.jpg) |
-| ![Terminal-style card](docs/card-3.jpg) | ![Dashboard](docs/dashboard.jpg) |
+![Dashboard with live preview](docs/dashboard.jpg)
+
+| | | |
+|---|---|---|
+| ![Purple card with a starry frame](docs/card-1.jpg) | ![Pink card with sakura frames](docs/card-2.jpg) | ![Terminal-style card](docs/card-3.jpg) |
 
 ## Get your own card (no coding, about 10 minutes)
 
@@ -17,11 +18,24 @@ You need two free accounts: [GitHub](https://github.com/signup) and [Cloudflare]
 [![Deploy to Cloudflare](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/adrien654/open-profile-card-discord)
 
 1. Click the button above and sign in to Cloudflare.
+
+   <img src="docs/install-1.jpg" width="560" alt="The Deploy to Cloudflare button in this page">
+
 2. Connect your GitHub account when asked. Cloudflare puts a copy of this project in it.
 3. Give your site a short name: it becomes part of its address.
 4. In `OWNER_PASSWORD`, choose a password of **10 characters or more** and keep it somewhere safe. Leave the rest as suggested.
 5. Start the deployment and wait for it to finish, then open the address ending in `.workers.dev`.
-6. Type your password, and customize your card. Everything is saved as you go.
+6. Type the password you chose. There is no default one.
+
+   <img src="docs/install-2.jpg" width="560" alt="Sign-in page asking for the password">
+
+7. Customize your card: choices are on the left, the live preview on the right. Everything is saved as you go.
+
+   <img src="docs/install-3.jpg" width="560" alt="Dashboard, Identity page, with the live preview">
+
+8. Click **Open the card**: it is online.
+
+   <img src="docs/install-4.jpg" width="560" alt="The finished card">
 
 Your card is at your site's address, ready to share. To edit it later, add `/admin` at the end of that address.
 
@@ -36,10 +50,26 @@ Your card is at your site's address, ready to share. To edit it later, add `/adm
 
 Pictures can be 5 MB, sounds 12 MB and videos 20 MB, with 60 MB in total. Large photos are reduced automatically.
 
+## Frames
+
+46 picture frames and 22 card frames, each with its own light, particles and movement. They stop on slow devices and for visitors who ask for less motion.
+
+![The 46 picture frames](docs/frames.jpg)
+
+![The 22 card frames](docs/card-frames.jpg)
+
+## The dashboard
+
+| Templates | Card style |
+|---|---|
+| ![Templates page](docs/crm-templates.jpg) | ![Card style page](docs/crm-style.jpg) |
+| **Effects** | **Background and particles** |
+| ![Effects page](docs/crm-effects.jpg) | ![Background page](docs/crm-background.jpg) |
+
 ## What you can change
 
 - **Identity**: picture, name, bio, badges, pronouns, location, local time, Discord-style status
-- **Frames**: 23 animated picture frames, 11 card frames, 11 picture shapes, or your own frame image
+- **Frames**: 46 animated picture frames, 22 card frames, 11 picture shapes, or your own frame image
 - **Card**: size, corners, spacing, fonts (25), colours, border, shadow, banner, liquid glass and other materials
 - **Animations**: entrance, movement, name and bio effects, welcome screen, browser tab
 - **Effects**: moving border, reflections, ambience, particles (including any emoji), click and cursor effects
@@ -114,7 +144,7 @@ If neither works, the card shows Spotify's official player.
 | `src/worker.js` | Server: sign-in, saving, uploads, views, polls, Spotify |
 | `public/js/schema.js` | Every option, its default value and its validation, shared by server and browser |
 | `public/js/render.js` | Draws the card |
-| `public/js/effects.js`, `extras.js`, `particles.js`, `frames.js`, `liquid.js` | Animations, effects and frames |
+| `public/js/effects.js`, `extras.js`, `particles.js`, `frames.js`, `aura.js`, `liquid.js` | Animations, effects and frames |
 | `public/js/dashboard.js` | The dashboard |
 | `public/js/i18n.js`, `public/i18n/` | Translations |
 | `dev/server.mjs` | Local server without dependencies |

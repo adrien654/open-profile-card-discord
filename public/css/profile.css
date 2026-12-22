@@ -593,13 +593,13 @@ a.pf-project:hover { border-color: var(--accent); }
 .pf-cframe { position: absolute; inset: -9px; pointer-events: none; z-index: 2; }
 .pf-cframe svg { position: absolute; width: 112px; height: 112px; overflow: visible; }
 .pf-cframe .tl { left: 0; top: 0; }
-.pf-cframe .tr { right: 0; top: 0; transform: scaleX(-1); }
-.pf-cframe .bl { left: 0; bottom: 0; transform: scaleY(-1); }
-.pf-cframe .br { right: 0; bottom: 0; transform: scale(-1); }
+.pf-cframe .tr { right: 0; top: 0; }
+.pf-cframe .bl { left: 0; bottom: 0; }
+.pf-cframe .br { right: 0; bottom: 0; }
 .cf-sakura svg, .cf-roses svg { width: 150px; height: 150px; }
 .cf-pixel svg { shape-rendering: crispEdges; }
 /* the moving parts of a frame */
-.pf-avframe g, .pf-avframe circle, .pf-cframe g, .pf-cframe rect { transform-box: fill-box; }
+.pf-avframe g, .pf-avframe circle, .pf-cframe g, .pf-cframe circle, .pf-cframe rect:not([transform]) { transform-box: fill-box; }
 .pf-avframe g[transform], .pf-cframe g[transform] { transform-box: view-box; }
 .fr-sway { transform-origin: center; animation: fr-sway 4s ease-in-out var(--d, 0s) infinite; }
 .fr-pulse, .fr-beat { transform-origin: center; animation: fr-pulse 3s ease-in-out var(--d, 0s) infinite; }
@@ -670,3 +670,11 @@ a.pf-project:hover { border-color: var(--accent); }
 .q-light .pf-bg.flow { animation: none; }
 @media (prefers-reduced-motion: reduce) { .pf-bg.flow { animation: none; } }
 .overlap .pf-avatar { background-color: var(--surface-solid); }
+
+/* light around the frames (aura.js) */
+.pf-aura { position: absolute; pointer-events: none; }
+.pf-avwrap .pf-aura { left: 50%; top: 50%; width: calc(var(--av, 104px) * 2.6); height: calc(var(--av, 104px) * 2.6); translate: -50% -50%; z-index: 1; }
+.pf-cframe .pf-aura { inset: -51px; width: calc(100% + 102px); height: calc(100% + 102px); }
+.q-light .pf-aura { display: none; }
+@media (prefers-reduced-motion: reduce) { .pf-aura { display: none; } }
+.framed ~ *, .pf-i-avatar:has(.framed) ~ .pf-item { position: relative; z-index: 2; } /* texts stay above the falling petals */

@@ -374,9 +374,9 @@ dialog.sheet::backdrop { background: color-mix(in srgb, #000 70%, transparent); 
 .tile .cf-thumb .pf-cframe { position: absolute; inset: -3px; pointer-events: none; }
 .tile .cf-thumb svg { position: absolute; width: 34px; height: 34px; overflow: visible; }
 .tile .cf-thumb .tl { left: 0; top: 0; }
-.tile .cf-thumb .tr { right: 0; top: 0; transform: scaleX(-1); }
-.tile .cf-thumb .bl { left: 0; bottom: 0; transform: scaleY(-1); }
-.tile .cf-thumb .br { right: 0; bottom: 0; transform: scale(-1); }
+.tile .cf-thumb .tr { right: 0; top: 0; }
+.tile .cf-thumb .bl { left: 0; bottom: 0; }
+.tile .cf-thumb .br { right: 0; bottom: 0; }
 
 /* language selector, right-to-left languages, first paint in the right language */
 .side-lang { padding: 8px 10px; }
@@ -388,3 +388,8 @@ html[data-i18n="wait"] body { visibility: hidden; }
 [dir="rtl"] .switch, [dir="rtl"] .item-head, [dir="rtl"] .tile { text-align: start; }
 [dir="rtl"] .tile { text-align: center; }
 [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
+
+.tile:has(.fr-thumb, .cf-thumb) { overflow: hidden; }
+.tile .pf-aura { position: absolute; pointer-events: none; }
+.tile .fr-thumb .pf-aura { left: 50%; top: 50%; width: 119px; height: 119px; translate: -50% -50%; }
+.tile .cf-thumb .pf-aura { inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); }

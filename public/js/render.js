@@ -7,6 +7,7 @@ import { liquidGlass } from './liquid.js';
 import { startParticles, startBioFx } from './particles.js';
 import { borderHtml, shineHtml, overlayHtml, avatarFxHtml, startNameDecode, startClickFx, watchFrames } from './extras.js';
 import { cardFrameHtml } from './frames.js';
+import { startAura, CARD_MARGIN } from './aura.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const media = (k) => (k ? `/m/${k}` : '');
@@ -360,12 +361,24 @@ export function mountProfile(host, payload, opts = {}) {
   if (p.card.blurFx === 'liquid' && !light) stopGlass = liquidGlass(root.querySelector('.pf-card'), { blur: p.card.glassBlur });
   stops.push(() => stopGlass());
   if (light) parts.lighten?.();
+  // light and particles around the frames
+  let stopAuras = () => {};
+  if (!light && p.fx.frameFx !== 'none') {
+    const strength = p.fx.frameFx === 'soft' ? 0.5 : 1;
+    const av = root.querySelector('[data-aura]'); const cv = root.querySelector('[data-aura-card]');
+    const list = [
+      av && startAura(av, av.dataset.aura, { color: p.fx.frameColor, strength, signal: ac.signal }),
+      cv && startAura(cv, cv.dataset.auraCard, { color: p.fx.cardFrameColor, strength, signal: ac.signal, card: { m: CARD_MARGIN, radius: parseFloat(getComputedStyle(root.querySelector('.pf-card')).borderTopLeftRadius) || 0 } }),
+    ];
+    stopAuras = () => list.forEach((f) => f?.());
+  }
+  stops.push(() => stopAuras());
   stops.push(startClickFx(root, p.fx, ac.signal));
   let watching = false;
   const watch = () => {
     if (watching || rm || p.fx.quality !== 'auto') return;
     watching = true;
-    stops.push(watchFrames(() => { light = true; root.classList.add('q-light'); stopGlass(); stopGlass = () => {}; parts.lighten?.(); }, ac.signal));
+    stops.push(watchFrames(() => { light = true; root.classList.add('q-light'); stopGlass(); stopGlass = () => {}; stopAuras(); parts.lighten?.(); }, ac.signal));
   };
 
   // Ticket notches sit right under the avatar, whatever the element order.
