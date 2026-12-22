@@ -61,7 +61,7 @@ A card started this way is only visible on your computer. To share it, put it on
 
 ## Frames
 
-46 picture frames and 22 card frames, each with its own light, particles and movement. They stop on slow devices and for visitors who ask for less motion.
+46 picture frames and 22 card frames, modelled in 3D and animated, each with its own light and particles. They stop on slow devices and for visitors who ask for less motion.
 
 ![The 46 picture frames](docs/frames.jpg)
 
@@ -78,7 +78,7 @@ A card started this way is only visible on your computer. To share it, put it on
 ## What you can change
 
 - **Identity**: picture, name, bio, badges, pronouns, location, local time, Discord-style status
-- **Frames**: 46 animated picture frames, 22 card frames, 11 picture shapes, or your own frame image
+- **Frames**: 46 animated 3D picture frames, 22 card frames, 11 picture shapes, or your own frame image
 - **Card**: size, corners, spacing, fonts (25), colours, border, shadow, banner, liquid glass and other materials
 - **Animations**: entrance, movement, name and bio effects, welcome screen, browser tab
 - **Effects**: moving border, reflections, ambience, particles (including any emoji), click and cursor effects
@@ -153,6 +153,8 @@ If neither works, the card shows Spotify's official player.
 | `src/worker.js` | Server: sign-in, saving, uploads, views, polls, Spotify |
 | `public/js/schema.js` | Every option, its default value and its validation, shared by server and browser |
 | `public/js/render.js` | Draws the card |
+| `public/frames/` | The frames: looping WebP images, plus a still version of each |
+| `tools/frames/` | The 3D scenes and the script that renders them (`node tools/frames/build.mjs`, needs Edge or Chrome) |
 | `public/js/effects.js`, `extras.js`, `particles.js`, `frames.js`, `aura.js`, `liquid.js` | Animations, effects and frames |
 | `public/js/dashboard.js` | The dashboard |
 | `public/js/i18n.js`, `public/i18n/` | Translations |

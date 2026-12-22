@@ -6,7 +6,7 @@ import { playIntro, revealCard, startMotion, startCursor } from './effects.js';
 import { liquidGlass } from './liquid.js';
 import { startParticles, startBioFx } from './particles.js';
 import { borderHtml, shineHtml, overlayHtml, avatarFxHtml, startNameDecode, startClickFx, watchFrames } from './extras.js';
-import { cardFrameHtml } from './frames.js';
+import { cardFrameHtml, freezeFrames } from './frames.js';
 import { startAura, CARD_MARGIN } from './aura.js';
 
 export const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -300,7 +300,6 @@ export function mountProfile(host, payload, opts = {}) {
   if (c.badgeColor) cs.setProperty('--badge', c.badgeColor);
   cs.setProperty('--accent', p.card.accent);
   cs.setProperty('--fx', p.fx.color || p.card.accent);
-  if (p.fx.cardFrameColor) cs.setProperty('--fr', p.fx.cardFrameColor);
   let light = p.fx.quality === 'light';
   root.classList.toggle('q-light', light);
   cs.setProperty('--accent-soft', hexA(p.card.accent, 0.22));
@@ -339,7 +338,7 @@ export function mountProfile(host, payload, opts = {}) {
           <div class="pf-cardwrap">
             ${p.card.shape === 'slant' ? '<div class="pf-frame" aria-hidden="true"></div>' : ''}
             <article class="pf-card logo-${p.card.logoBoost || 'none'}" aria-label="${esc(p.name)}">${bannerHtml(p)}${shineHtml(p.fx)}${cardHtml(p, payload.views)}${borderHtml(p.fx)}</article>
-            ${cardFrameHtml(p.fx.cardFrame)}
+            ${cardFrameHtml(p.fx.cardFrame, p.fx.cardFrameColor)}
           </div>
         </div>
         ${long && secs && p.layout.hint ? `<a class="pf-more" href="#pf-sections"><span>${esc(tr('Scroll down for more'))}</span>${svg(UI.down)}</a>` : ''}
@@ -360,7 +359,7 @@ export function mountProfile(host, payload, opts = {}) {
   let stopGlass = () => {};
   if (p.card.blurFx === 'liquid' && !light) stopGlass = liquidGlass(root.querySelector('.pf-card'), { blur: p.card.glassBlur });
   stops.push(() => stopGlass());
-  if (light) parts.lighten?.();
+  if (light) { parts.lighten?.(); freezeFrames(root); }
   // light and particles around the frames
   let stopAuras = () => {};
   if (!light && p.fx.frameFx !== 'none') {
@@ -378,7 +377,7 @@ export function mountProfile(host, payload, opts = {}) {
   const watch = () => {
     if (watching || rm || p.fx.quality !== 'auto') return;
     watching = true;
-    stops.push(watchFrames(() => { light = true; root.classList.add('q-light'); stopGlass(); stopGlass = () => {}; stopAuras(); parts.lighten?.(); }, ac.signal));
+    stops.push(watchFrames(() => { light = true; root.classList.add('q-light'); stopGlass(); stopGlass = () => {}; stopAuras(); freezeFrames(root); parts.lighten?.(); }, ac.signal));
   };
 
   // Ticket notches sit right under the avatar, whatever the element order.

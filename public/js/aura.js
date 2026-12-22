@@ -300,7 +300,7 @@ export const AVATAR = {
   lavender: [['#a68bf0', '#d9ccff', '#7a5cd6'], ['glow'], ['shapes', { q: 1.4, s: 0.8 }], ['mist', { a: 0.16 }], ['dust', { q: 0.8 }]],
   royal: [['#ffc83d', '#c43dff', '#ff5c9a'], ['rays', { n: 14 }], ['swirl', { k: 'gem', n: 7 }], ['glow'], ['dust', { q: 1 }, GOLD]],
   crosshair: [['#ff3b3b', '#ff9a7a'], ['pulse', { every: 1.2 }], ['orbit', { n: 4, v: 0.2, len: 0.1 }], ['glow', { a: 0.6 }]],
-  coffee: [['#ffd9a8', '#c98a55'], ['mist', { a: 0.3, up: 0.9, q: 1.4 }, ['#fff4e3', '#e8c9a0']], ['glow', { a: 0.6 }], ['dust', { q: 0.5 }]],
+  coffee: [['#ffd9a8', '#c98a55'], ['mist', { a: 0.16, up: 0.9, q: 1.2 }, ['#fff4e3', '#e8c9a0']], ['glow', { a: 0.6 }], ['dust', { q: 0.5 }]],
   forest: [['#6fe08a', '#d8ff6a', '#2f8a4a'], ['mist', { a: 0.2 }], ['dust', { s: 1.5, v: 0.5 }], ['shapes', { k: 'leaf', q: 0.8, s: 0.8 }], ['glow', { a: 0.5 }]],
   film: [['#fff3cf', '#ffd23f'], ['rays', { n: 7, a: 0.55 }], ['glow', { a: 0.5 }], ['dust', { q: 0.8 }]],
   gamepad: [['#7c5cff', '#5dff8b', '#ff4d6d', '#4cc3ff'], ['plasma', { n: 2, amp: 0.26 }], ['shapes', { k: 'pixel', way: 0, q: 1.5, s: 0.7 }], ['glow']],
@@ -418,11 +418,4 @@ export function startAura(canvas, key, { card = null, color = '', strength = 1, 
   const stop = () => { cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); canvas.remove(); };
   signal?.addEventListener('abort', stop);
   return stop;
-}
-// One finished picture, for the dashboard's thumbnails.
-export function stillAura(canvas, key, { card = null, color = '' } = {}) {
-  const conf = (card ? CARD : AVATAR)[key];
-  if (!conf || canvas.clientWidth < 4) return;
-  const draw = build(canvas, conf, color, card, Math.min(2, window.devicePixelRatio || 1), 1);
-  for (let i = 0; i < 40; i++) draw(3 + i * 0.045, 0.045);
 }

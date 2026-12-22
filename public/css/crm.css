@@ -366,17 +366,17 @@ dialog.sheet::backdrop { background: color-mix(in srgb, #000 70%, transparent); 
 .panel > .hint:first-of-type { margin-bottom: 18px; }
 
 /* Frames: thumbnails */
-.tile .fr-thumb { position: relative; display: block; width: 76px; height: 76px; }
-.tile .fr-thumb i { position: absolute; inset: 20%; border-radius: 50%; background: var(--edge-2); }
-.tile .fr-thumb svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.tile .cf-thumb { position: relative; display: block; width: 62px; height: 78px; margin: 4px; }
-.tile .cf-thumb i { position: absolute; inset: 0; border-radius: 9px; background: var(--edge-2); }
-.tile .cf-thumb .pf-cframe { position: absolute; inset: -3px; pointer-events: none; }
-.tile .cf-thumb svg { position: absolute; width: 34px; height: 34px; overflow: visible; }
-.tile .cf-thumb .tl { left: 0; top: 0; }
-.tile .cf-thumb .tr { right: 0; top: 0; }
-.tile .cf-thumb .bl { left: 0; bottom: 0; }
-.tile .cf-thumb .br { right: 0; bottom: 0; }
+.tile .fr-thumb { position: relative; display: block; width: 88px; height: 88px; }
+.tile .fr-thumb i { position: absolute; inset: 22.2%; border-radius: 50%; background: linear-gradient(150deg, #6d7aa8, #3a4363); }
+.tile .fr-thumb .fr-img { position: absolute; inset: 0; width: 100%; height: 100%; translate: none; }
+.tile .cf-thumb { position: relative; display: block; width: 78px; height: 72px; margin: 10px 14px; }
+.tile .cf-thumb i { position: absolute; inset: 0; border-radius: 9px; background: linear-gradient(150deg, #525d84, #2c334d); }
+.tile .cf-thumb .pf-cframe { position: absolute; inset: 0; pointer-events: none; --cf: 58px; --co: calc(var(--cf) * -.2885); }
+.tile .cf-thumb .fr-img { position: absolute; width: var(--cf); height: var(--cf); max-width: none; }
+.tile .cf-thumb .tl { left: var(--co); top: var(--co); }
+.tile .cf-thumb .tr { right: var(--co); top: var(--co); }
+.tile .cf-thumb .bl { left: var(--co); bottom: var(--co); }
+.tile .cf-thumb .br { right: var(--co); bottom: var(--co); }
 
 /* language selector, right-to-left languages, first paint in the right language */
 .side-lang { padding: 8px 10px; }
@@ -390,6 +390,4 @@ html[data-i18n="wait"] body { visibility: hidden; }
 [dir="rtl"] code { direction: ltr; unicode-bidi: isolate; }
 
 .tile:has(.fr-thumb, .cf-thumb) { overflow: hidden; }
-.tile .pf-aura { position: absolute; pointer-events: none; }
-.tile .fr-thumb .pf-aura { left: 50%; top: 50%; width: 119px; height: 119px; translate: -50% -50%; }
-.tile .cf-thumb .pf-aura { inset: -9px; width: calc(100% + 18px); height: calc(100% + 18px); }
+.tile .pf-aura { display: none; }

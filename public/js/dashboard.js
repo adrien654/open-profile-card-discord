@@ -4,7 +4,6 @@ import { TEMPLATES, applyTemplate, ownBackground } from './templates.js';
 import { animateTitle } from './tabtitle.js';
 import { PARTICLE_COLORS } from './particles.js';
 import { frameThumb, cardFrameThumb } from './frames.js';
-import { stillAura, startAura } from './aura.js';
 import { tr, lang, translateDom, initI18n, langSelect, LANGS } from './i18n.js';
 
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -651,7 +650,6 @@ function renderPanel() {
   el.scrollTo({ top: y, behavior: 'instant' });
   if (S.panel === 'music') checkSpotifyApi();
   $('panel').querySelectorAll('.lang-select').forEach(langSelect);
-  thumbs();
   tabDemo();
 }
 // Live sample of the animated tab title (Onglet du navigateur).
@@ -687,23 +685,16 @@ async function checkSpotifyApi() {
     : res.status === 400 ? 'Episodes and podcasts: the card shows Spotify’s official player.'
       : `${res.j.error || 'Spotify list unavailable.'} The card shows Spotify’s official player in the meantime.`;
 }
-// Frame thumbnails: painted when they come into view, alive under the mouse.
-let thumbWatch = null;
-function thumbs() {
-  thumbWatch?.disconnect();
-  const list = $('panel').querySelectorAll('.pf-aura');
-  if (!list.length) return;
-  const opt = (c) => (c.dataset.auraCard ? { card: { m: 12, radius: 9 } } : {});
-  const key = (c) => c.dataset.auraCard || c.dataset.aura;
-  thumbWatch = new IntersectionObserver((en) => en.forEach((x) => { if (x.isIntersecting) { thumbWatch.unobserve(x.target); stillAura(x.target, key(x.target), opt(x.target)); } }));
-  list.forEach((c) => {
-    thumbWatch.observe(c);
-    let stop = null;
-    const tile = c.closest('.tile');
-    tile.addEventListener('pointerenter', () => { const live = c.cloneNode(); c.after(live); c.style.visibility = 'hidden'; stop = startAura(live, key(c), opt(c)); });
-    tile.addEventListener('pointerleave', () => { stop?.(); c.style.visibility = ''; });
-  });
-}
+// Frame thumbnails: still images, alive under the mouse.
+$('panel').addEventListener('pointerover', (e) => {
+  const tile = e.target.closest('.tile');
+  if (!tile || tile.contains(e.relatedTarget)) return;
+  const list = [...tile.querySelectorAll('.fr-img[data-loop]')];
+  if (!list.length || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const back = list.map((i) => i.src);
+  list.forEach((i) => { i.src = i.dataset.loop; });
+  tile.addEventListener('pointerleave', () => list.forEach((i, k) => { i.src = back[k]; }), { once: true });
+});
 let enterTimer = 0;
 function enterPanel() {
   const el = $('panel');

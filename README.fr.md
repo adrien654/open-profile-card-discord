@@ -62,7 +62,7 @@ Une carte lancée ainsi n’est visible que sur votre ordinateur. Pour la partag
 
 ## Les cadres
 
-46 cadres de photo et 22 cadres de carte, chacun avec sa lumière, ses particules et ses mouvements. Ils s’arrêtent sur les appareils lents et pour les visiteurs qui demandent moins d’animations.
+46 cadres de photo et 22 cadres de carte, modélisés en 3D et animés, chacun avec sa lumière et ses particules. Ils s’arrêtent sur les appareils lents et pour les visiteurs qui demandent moins d’animations.
 
 ![Les 46 cadres de photo](docs/frames.jpg)
 
@@ -79,7 +79,7 @@ Une carte lancée ainsi n’est visible que sur votre ordinateur. Pour la partag
 ## Ce que vous pouvez modifier
 
 - **Identité** : photo, pseudo, bio, badges, pronoms, lieu, heure locale, statut façon Discord
-- **Cadres** : 46 cadres de photo animés, 22 cadres de carte, 11 formes de photo, ou votre propre image de cadre
+- **Cadres** : 46 cadres de photo animés en 3D, 22 cadres de carte, 11 formes de photo, ou votre propre image de cadre
 - **Carte** : taille, coins, espacements, polices (25), couleurs, bordure, ombre, bannière, verre liquide et autres matières
 - **Animations** : apparition, mouvement, pseudo, bio, écran d’accueil, onglet du navigateur
 - **Effets** : contour animé, reflets, ambiance, particules (y compris l’emoji de votre choix), clic et curseur

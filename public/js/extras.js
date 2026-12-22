@@ -13,12 +13,12 @@ export const shineHtml = (fx) => (fx.shine === NONE ? '' : `<div class="pf-sweep
 export const overlayHtml = (fx) => (fx.overlay === NONE ? '' : `<div class="pf-overlay ov-${fx.overlay}" aria-hidden="true"><i></i><i></i><i></i></div>`);
 export function avatarFxHtml(fx, shape, inner, dot = '') {
   // An imported frame image wins over the drawn ones.
-  const fr = fx.frameMedia ? { back: '', front: `<img class="pf-avimgframe" src="/m/${fx.frameMedia}" alt="" decoding="async">` } : avatarFrame(fx.frame);
+  const fr = fx.frameMedia ? { back: '', front: `<img class="pf-avimgframe" src="/m/${fx.frameMedia}" alt="" decoding="async">` } : avatarFrame(fx.frame, fx.frameColor);
   if (fx.avatar === NONE && !fr && !dot) return inner;
   const back = fx.avatar === 'ring' || fx.avatar === 'rainbow' ? `<span class="pf-avring av-${shape}" aria-hidden="true"><b></b></span>`
     : fx.avatar === 'waves' ? `<span class="pf-avwave av-${shape}" aria-hidden="true"></span><span class="pf-avwave av-${shape}" aria-hidden="true"></span>`
     : fx.avatar === 'glow' ? '<span class="pf-avglow" aria-hidden="true"></span>' : '';
-  return `<div class="pf-avwrap avfx-${fx.avatar}${fr ? ' framed' : ''}"${fr && fx.frameColor ? ` style="--fr:${fx.frameColor}"` : ''}>${back}${fr ? fr.back : ''}${inner}${fr ? fr.front : ''}${dot}</div>`;
+  return `<div class="pf-avwrap avfx-${fx.avatar}${fr ? ' framed' : ''}">${back}${fr ? fr.back : ''}${inner}${fr ? fr.front : ''}${dot}</div>`;
 }
 
 // ---------------- text that decodes itself ----------------

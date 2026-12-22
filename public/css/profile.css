@@ -586,45 +586,18 @@ a.pf-project:hover { border-color: var(--accent); }
 .av-octagon { width: calc(var(--av, 104px) * 1.04); clip-path: polygon(29.3% 0,70.7% 0,100% 29.3%,100% 70.7%,70.7% 100%,29.3% 100%,0 70.7%,0 29.3%); }
 .av-shield { width: calc(var(--av, 104px) * 1.15); clip-path: polygon(50% 0,72% 8%,96% 11%,96% 48%,91% 66%,80% 81%,66% 92%,50% 100%,34% 92%,20% 81%,9% 66%,4% 48%,4% 11%,28% 8%); }
 .pf-avwrap.framed { margin: 16px 0 12px; }
-.pf-avframe, .pf-avimgframe { position: absolute; left: 50%; top: 50%; width: calc(var(--av, 104px) * 1.664); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; overflow: visible; }
+.pf-avimgframe { position: absolute; left: 50%; top: 50%; width: calc(var(--av, 104px) * 1.664); aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
+.pf-avframe { position: absolute; left: 50%; top: 50%; width: calc(var(--av, 104px) * 1.8); max-width: none; aspect-ratio: 1; translate: -50% -50%; pointer-events: none; }
 .pf-avimgframe { object-fit: contain; }
-.pf-avframe:not(.back), .pf-avimgframe { z-index: 1; }
+.pf-avframe, .pf-avimgframe { z-index: 1; }
 .pf-avwrap.framed .pf-avatar { width: var(--av, 104px); }
-.pf-cframe { position: absolute; inset: -9px; pointer-events: none; z-index: 2; }
-.pf-cframe svg { position: absolute; width: 112px; height: 112px; overflow: visible; }
-.pf-cframe .tl { left: 0; top: 0; }
-.pf-cframe .tr { right: 0; top: 0; }
-.pf-cframe .bl { left: 0; bottom: 0; }
-.pf-cframe .br { right: 0; bottom: 0; }
-.cf-sakura svg, .cf-roses svg { width: 150px; height: 150px; }
-.cf-pixel svg { shape-rendering: crispEdges; }
-/* the moving parts of a frame */
-.pf-avframe g, .pf-avframe circle, .pf-cframe g, .pf-cframe circle, .pf-cframe rect:not([transform]) { transform-box: fill-box; }
-.pf-avframe g[transform], .pf-cframe g[transform] { transform-box: view-box; }
-.fr-sway { transform-origin: center; animation: fr-sway 4s ease-in-out var(--d, 0s) infinite; }
-.fr-pulse, .fr-beat { transform-origin: center; animation: fr-pulse 3s ease-in-out var(--d, 0s) infinite; }
-.fr-beat { animation: fr-beat 1.8s ease-in-out var(--d, 0s) infinite; }
-.fr-bob { animation: fr-bob 3s ease-in-out var(--d, 0s) infinite; }
-.fr-twinkle { animation: fr-twinkle 2.6s ease-in-out var(--d, 0s) infinite; }
-.fr-flick { transform-origin: 50% 100%; animation: fr-flick .85s ease-in-out var(--d, 0s) infinite alternate; }
-.fr-flap { transform-origin: center; animation: fr-flap .7s ease-in-out infinite alternate; }
-.fr-wing { transform-origin: 0 70%; animation: fr-wing 2.4s ease-in-out infinite; }
-.fr-ear { transform-origin: 40% 100%; animation: fr-ear 5s ease-in-out var(--d, 0s) infinite; }
-.fr-tail { transform-origin: 0 100%; animation: fr-sway 3s ease-in-out infinite; }
-.fr-step { animation: fr-bob 1.2s steps(2) infinite; }
-.fr-turn { transform-origin: center; animation: fx-turn var(--t, 12s) linear var(--d, 0s) infinite; }
-.fr-turn.rev { animation-direction: reverse !important; }
-@keyframes fr-sway { 0%, 100% { transform: rotate(-7deg); } 50% { transform: rotate(7deg); } }
-@keyframes fr-pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.09); } }
-@keyframes fr-beat { 0%, 40%, 100% { transform: scale(1); } 15% { transform: scale(1.22); } 28% { transform: scale(1.05); } }
-@keyframes fr-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
-@keyframes fr-twinkle { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
-@keyframes fr-flick { from { transform: scale(1, .82) skewX(-4deg); } to { transform: scale(.94, 1.16) skewX(5deg); } }
-@keyframes fr-flap { from { transform: scaleX(1); } to { transform: scaleX(.45); } }
-@keyframes fr-wing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-9deg); } }
-@keyframes fr-ear { 0%, 86%, 100% { transform: none; } 90% { transform: rotate(7deg); } 94% { transform: rotate(-3deg); } }
-.q-light .pf-avframe *, .q-light .pf-cframe * { animation: none; }
-@media (prefers-reduced-motion: reduce) { .pf-avframe *, .pf-cframe * { animation: none !important; } }
+.pf-cframe { position: absolute; inset: 0; pointer-events: none; z-index: 2; --cf: clamp(112px, 30vw, 168px); }
+/* the corner of the card sits at 28.85% of each corner image */
+.pf-cframe .fr-img { position: absolute; width: var(--cf); height: var(--cf); max-width: none; }
+.pf-cframe .tl, .pf-cframe .bl { left: calc(var(--cf) * -.2885); }
+.pf-cframe .tr, .pf-cframe .br { right: calc(var(--cf) * -.2885); }
+.pf-cframe .tl, .pf-cframe .tr { top: calc(var(--cf) * -.2885); }
+.pf-cframe .bl, .pf-cframe .br { bottom: calc(var(--cf) * -.2885); }
 
 /* ================ Card options: sizes, alignment, status, banner, pattern ================ */
 .al-left .pf-card { align-items: flex-start; text-align: left; }
@@ -674,7 +647,7 @@ a.pf-project:hover { border-color: var(--accent); }
 /* light around the frames (aura.js) */
 .pf-aura { position: absolute; pointer-events: none; }
 .pf-avwrap .pf-aura { left: 50%; top: 50%; width: calc(var(--av, 104px) * 2.6); height: calc(var(--av, 104px) * 2.6); translate: -50% -50%; z-index: 1; }
-.pf-cframe .pf-aura { inset: -51px; width: calc(100% + 102px); height: calc(100% + 102px); }
+.pf-cframe .pf-aura { inset: -60px; width: calc(100% + 120px); height: calc(100% + 120px); }
 .q-light .pf-aura { display: none; }
 @media (prefers-reduced-motion: reduce) { .pf-aura { display: none; } }
 .framed ~ *, .pf-i-avatar:has(.framed) ~ .pf-item { position: relative; z-index: 2; } /* texts stay above the falling petals */
