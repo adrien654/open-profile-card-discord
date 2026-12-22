@@ -84,7 +84,7 @@ const MEDIA = {
 
 // ---- Static assets (mirrors html_handling = auto-trailing-slash) ----
 const pub = path.join(root, 'public');
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
 async function fileFor(p) {
   const clean = path.normalize(decodeURIComponent(p)).replace(/^([/\\])+/, '');
   const candidates = clean === '' || clean === '.' ? ['index.html'] : [clean, clean + '.html', path.join(clean, 'index.html')];
