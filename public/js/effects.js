@@ -15,7 +15,7 @@ export function playIntro(root, it, sig) {
   ov.className = `pf-intro logo-${it.style} anim-${it.anim}`;
   ov.setAttribute('role', 'button');
   ov.tabIndex = 0;
-  ov.setAttribute('aria-label', it.hint || tr('Enter'));
+  ov.setAttribute('aria-label', `${it.mode === 'image' && it.media ? '' : it.text} ${it.hint || tr('Enter')}`.trim());
   ov.style.setProperty('--intro-blur', it.blur + 'px');
   ov.style.setProperty('--logo-color', it.color);
   ov.style.setProperty('--logo-size', `min(${it.size}px, ${Math.round(it.size / 4)}vw + 24px)`);

@@ -25,10 +25,13 @@ const panelLabel = (k) => PANELS.find((p) => p[0] === k)?.[1] || '';
 
 // ---------------- api ----------------
 async function api(path, opts = {}) {
-  const r = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } });
+  let r;
+  try { r = await fetch(path, { ...opts, headers: { 'content-type': 'application/json', ...(opts.headers || {}) } }); } catch {
+    throw Object.assign(new Error('Server unreachable. Check your connection.'), { retry: true });
+  }
   if (r.status === 401 && !path.startsWith('/api/account')) { location.href = '/admin'; throw new Error('Please sign in.'); }
   const j = await r.json().catch(() => ({}));
-  if (!r.ok) throw new Error(j.error || 'Something went wrong.');
+  if (!r.ok) throw Object.assign(new Error(j.error || 'Something went wrong.'), { retry: r.status >= 500 });
   return j;
 }
 function toast(text, bad = false) {
@@ -45,7 +48,7 @@ const fmtSize = (b) => (b >= 1e6 ? `${new Intl.NumberFormat(lang(), { maximumFra
 const getPath = (o, p) => p.split('.').reduce((a, k) => (a == null ? a : a[k]), o);
 function setPath(o, p, v) { const ks = p.split('.'); const last = ks.pop(); ks.reduce((a, k) => a[k], o)[last] = v; }
 
-let saveTimer; let previewTimer; let saving = false; let pendingSave = false;
+let saveTimer; let previewTimer; let saving = false; let pendingSave = false; let saveFailed = false; let edits = 0;
 function setSaveState(s, text) { const el = $('save-state'); el.dataset.s = s; el.textContent = text; }
 // Undo / redo: a snapshot of the profile is kept once edits pause (typing counts as one step).
 const H = { undo: [], redo: [], last: '', timer: 0 };
@@ -70,6 +73,8 @@ function travel(back) {
   to.push(H.last);
   H.last = from.pop();
   S.profile = JSON.parse(H.last);
+  dropDeadMedia();
+  H.last = JSON.stringify(S.profile);
   paintHistory();
   renderPanel();
   changed({ history: false });
@@ -87,6 +92,7 @@ document.addEventListener('keydown', (e) => {
 });
 
 function changed({ rerender = false, animate = false, history = true } = {}) {
+  edits++;
   if (history) { clearTimeout(H.timer); H.timer = setTimeout(commitHistory, 600); }
   if (rerender) renderPanel(); else if (S.panel === 'tab') tabDemo();
   clearTimeout(previewTimer);
@@ -98,19 +104,25 @@ function changed({ rerender = false, animate = false, history = true } = {}) {
 async function save() {
   if (saving) { pendingSave = true; return; }
   saving = true;
+  const sent = edits;
   setSaveState('pending', 'Saving…');
   try {
     await api('/api/profile', { method: 'PUT', body: JSON.stringify({ profile: S.profile }) });
-    setSaveState('ok', 'Saved');
+    if (sent === edits) setSaveState('ok', 'Saved'); // otherwise a newer change is still waiting to be sent
     S.updatedAt = Date.now();
+    saveFailed = false;
   } catch (e) {
     setSaveState('error', 'Saving failed');
-    toast(e.message, true);
+    // Connection or server trouble: tried again every 10 seconds and as soon as the network is back.
+    if (e.retry) { clearTimeout(saveTimer); saveTimer = setTimeout(save, 10000); }
+    if (!saveFailed || !e.retry) toast(e.retry ? `${tr(e.message)} ${tr('Trying again automatically.')}` : e.message, true);
+    saveFailed = true;
   } finally {
     saving = false;
     if (pendingSave) { pendingSave = false; save(); }
   }
 }
+window.addEventListener('online', () => { if ($('save-state').dataset.s === 'error') { clearTimeout(saveTimer); save(); } });
 window.addEventListener('beforeunload', (e) => { if ($('save-state').dataset.s !== 'ok') { e.preventDefault(); e.returnValue = ''; } });
 document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); clearTimeout(saveTimer); save(); } });
 
@@ -140,7 +152,9 @@ document.querySelectorAll('[data-device]').forEach((b) => b.addEventListener('cl
   $('pv-wrap').classList.toggle('phone', S.device === 'phone');
 }));
 $('pv-open').addEventListener('click', () => { $('preview').classList.add('open'); $('pv-close').focus(); });
-$('pv-close').addEventListener('click', () => { $('preview').classList.remove('open'); $('pv-open').focus(); });
+const closePreview = () => { $('preview').classList.remove('open'); $('pv-open').focus(); };
+$('pv-close').addEventListener('click', closePreview);
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('preview').classList.contains('open')) closePreview(); });
 
 // ---------------- small UI builders ----------------
 const tiles = (path, opts, render = (v, l) => `<span>${esc(l)}</span>`) => {
@@ -598,8 +612,8 @@ function passwordGroup() {
     return head + `<p class="notice warn">Changing it here requires an e-mail confirmation, and e-mail is not set up on the server yet. In the meantime, change it with this command:<br><code translate="no">npx wrangler secret put OWNER_PASSWORD</code></p></div>`;
   }
   if (S.pwStep === 'code') {
-    return head + `<p class="hint">A 6-digit code was sent to ${esc(S.pwSentTo || '')}. It is valid for 15 minutes.</p>
-      <form class="pw-form" data-pw="code">${field('Code received by e-mail', '<input class="input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required style="max-width:160px;letter-spacing:.2em">')}
+    return head + `<p class="hint">An 8-digit code was sent to ${esc(S.pwSentTo || '')}. It is valid for 15 minutes.</p>
+      <form class="pw-form" data-pw="code">${field('Code received by e-mail', '<input class="input" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" required style="max-width:160px;letter-spacing:.2em">')}
       <div class="row"><button class="btn btn-sm btn-primary" type="submit">Confirm the change</button><button class="btn btn-sm" type="button" data-act="pw-cancel">Undo</button></div></form></div>`;
   }
   return head + `<p class="hint">A confirmation code is sent by e-mail before any change. Other devices are then signed out.</p>
@@ -762,16 +776,22 @@ function renderFind() {
   const q = norm($('find').value.trim());
   const list = $('find-list');
   if (q && !findIndex.length) buildFindIndex();
-  if (!q) { list.hidden = true; $('find').setAttribute('aria-expanded', 'false'); return; }
+  if (!q) { list.hidden = true; $('find').setAttribute('aria-expanded', 'false'); $('find').removeAttribute('aria-activedescendant'); return; }
   const words = q.split(/\s+/);
   findRes = findIndex.filter((r) => words.every((w) => r.key.includes(w)))
     .map((r) => ({ r, s: (norm(r.label).startsWith(words[0]) ? 0 : norm(r.label).includes(words[0]) ? 1 : 2) + (r.ctx === 'Open this page' ? (norm(r.label).includes(words[0]) ? -0.5 : 0.5) : 0) }))
     .sort((a, b) => a.s - b.s).slice(0, 9).map((x) => x.r);
   findSel = 0;
   list.innerHTML = findRes.length
-    ? findRes.map((r, i) => '<button type="button" role="option" data-find="' + i + '" aria-selected="' + (i === 0) + '"><strong>' + esc(r.label) + '</strong><small>' + esc(r.ctx) + '</small></button>').join('')
+    ? findRes.map((r, i) => '<button type="button" role="option" tabindex="-1" id="find-' + i + '" data-find="' + i + '" aria-selected="' + (i === 0) + '"><strong>' + esc(r.label) + '</strong><small>' + esc(r.ctx) + '</small></button>').join('')
     : '<p class="find-empty">No setting matches. Try another word: “background”, “name”, “music”…</p>';
   list.hidden = false; $('find').setAttribute('aria-expanded', 'true');
+  markFind();
+}
+// Tells screen readers which result is selected (the focus stays in the field).
+function markFind() {
+  $('find-list').querySelectorAll('[data-find]').forEach((b, i) => b.setAttribute('aria-selected', String(i === findSel)));
+  if (findRes.length) $('find').setAttribute('aria-activedescendant', 'find-' + findSel); else $('find').removeAttribute('aria-activedescendant');
 }
 function goFind(r) {
   if (!r) return;
@@ -795,7 +815,8 @@ $('find').addEventListener('keydown', (e) => {
     if (!findRes.length) return;
     e.preventDefault();
     findSel = (findSel + (e.key === 'ArrowDown' ? 1 : -1) + findRes.length) % findRes.length;
-    $('find-list').querySelectorAll('[data-find]').forEach((b, i) => b.setAttribute('aria-selected', String(i === findSel)));
+    markFind();
+    $('find-' + findSel)?.scrollIntoView({ block: 'nearest' });
   } else if (e.key === 'Enter') { e.preventDefault(); goFind(findRes[findSel]); }
   else if (e.key === 'Escape') { $('find').value = ''; renderFind(); $('find').blur(); }
 });
@@ -875,7 +896,7 @@ panel.addEventListener('input', (e) => {
 const newSectionData = (type) => ({
   about: { text: '' }, links: { style: 'list' }, gallery: { items: [] }, music: {}, skills: { items: [{ name: '', level: 60 }] },
   projects: { items: [{ title: '', desc: '', url: '', media: '' }] }, faq: { items: [{ q: '', a: '' }] }, contact: { items: [{ label: '', value: '', url: '' }] },
-  poll: { question: '', options: ['', ''] }, quiz: { questions: [{ q: '', options: ['', ''], answer: 0 }] },
+  poll: { question: '', options: ['', ''], ids: [0, 1] }, quiz: { questions: [{ q: '', options: ['', ''], answer: 0 }] },
 }[type]);
 const newSubItem = (path) => {
   if (path.endsWith('skills') || /sections\.\d+\.data\.items$/.test(path)) {
@@ -908,11 +929,15 @@ panel.addEventListener('click', async (e) => {
       if (j < 0 || j >= list.length) return;
       [list[i], list[j]] = [list[j], list[i]];
       changed({ rerender: true });
-      requestAnimationFrame(() => panel.querySelector(`[data-sortable="${b.dataset.list}"] > .item[data-i="${j}"] [data-act="${act}"]:not([disabled])`)?.focus());
+      requestAnimationFrame(() => { // at either end, the arrow just used is disabled: the focus goes to the other one
+        const at = (a) => panel.querySelector(`[data-sortable="${b.dataset.list}"] > .item[data-i="${j}"] > .item-head [data-act="${a}"]:not([disabled])`);
+        (at(act) || at(act === 'up' ? 'down' : 'up'))?.focus();
+      });
       return;
     }
     case 'del':
       if (b.dataset.list === 'sections' && !confirm(tr('Delete this block and its content?'))) return;
+      removed(b.dataset.list, i);
       list.splice(i, 1); changed({ rerender: true }); commitHistory(); toast('Deleted. Ctrl+Z to undo.'); return;
     case 'badge': {
       const k = b.dataset.k;
@@ -953,7 +978,11 @@ panel.addEventListener('click', async (e) => {
       requestAnimationFrame(() => { const items = panel.querySelectorAll('[data-sortable="sections"] > .item'); items[items.length - 1]?.scrollIntoView({ block: 'start' }); });
       return;
     case 'add-sub': list.push(newSubItem(b.dataset.list)); changed({ rerender: true }); return;
-    case 'add-opt': list.push(''); changed({ rerender: true }); return;
+    case 'add-opt': {
+      const poll = getPath(p, b.dataset.list.replace(/\.options$/, ''));
+      if (poll.ids) poll.ids.push(1000 + Math.floor(Math.random() * 1e9)); // never a number used before: old votes stay out
+      list.push(''); changed({ rerender: true }); return;
+    }
     case 'add-question': p.sections[+b.dataset.si].data.questions.push({ q: '', options: ['', ''], answer: 0 }); changed({ rerender: true }); return;
     case 'add-gallery': {
       const key = await openPicker('visual');
@@ -1011,8 +1040,9 @@ panel.addEventListener('click', async (e) => {
       return;
     case 'undo-tpl':
       if (!S.undoTpl) return;
-      Object.assign(p, { card: S.undoTpl.card, bg: S.undoTpl.bg, intro: S.undoTpl.intro, cursor: S.undoTpl.cursor });
+      Object.assign(p, { card: { ...S.undoTpl.card, items: p.card.items }, bg: S.undoTpl.bg, intro: S.undoTpl.intro, cursor: S.undoTpl.cursor });
       S.undoTpl = null;
+      dropDeadMedia();
       changed({ rerender: true, animate: true });
       return;
     case 'fold': {
@@ -1055,12 +1085,27 @@ panel.addEventListener('click', async (e) => {
   }
 });
 async function logout() {
-  if ($('save-state').dataset.s !== 'ok') { clearTimeout(saveTimer); await save(); }
-  await fetch('/api/auth/logout', { method: 'POST' });
+  clearTimeout(saveTimer);
+  while (saving) await new Promise((r) => setTimeout(r, 50));
+  if ($('save-state').dataset.s !== 'ok') await save();
+  try { await api('/api/auth/logout', { method: 'POST' }); } catch (e) { toast(e.message, true); return; }
   location.replace('/admin');
 }
 $('logout').addEventListener('click', logout);
 
+// Before an answer is removed: keeps the poll's vote numbers and the quiz's right answer in step with the list.
+function removed(path, i) {
+  if (!path.endsWith('.options')) return;
+  const o = getPath(S.profile, path.replace(/\.options$/, ''));
+  if (o.ids) o.ids.splice(i, 1);
+  if (typeof o.answer === 'number') o.answer = i < o.answer ? o.answer - 1 : i === o.answer ? 0 : o.answer;
+}
+// An older state of the card (undo) may use files deleted since: the server would refuse them.
+function dropDeadMedia() {
+  const known = new Set(S.media.map((m) => m.key));
+  const used = JSON.stringify(S.profile).match(/\b[a-z0-9]{20}\.(?:png|jpg|webp|gif|mp3|ogg|wav|m4a|mp4|webm)\b/g) || [];
+  new Set(used.filter((k) => !known.has(k))).forEach(scrubMedia);
+}
 // Remove references to a deleted media everywhere in the profile.
 function scrubMedia(key) {
   const walk = (o) => {
@@ -1092,6 +1137,8 @@ panel.addEventListener('pointerdown', (e) => {
   const h = e.target.closest('[data-handle]');
   if (h) h.closest('.item').draggable = true;
 });
+// A simple click on a handle starts no drag: the row goes back to normal, its text can be selected again.
+document.addEventListener('pointerup', () => { if (!drag) panel.querySelectorAll('.item[draggable="true"]').forEach((x) => { x.draggable = false; }); });
 panel.addEventListener('dragstart', (e) => {
   const item = e.target.closest('.item');
   const listEl = item?.parentElement;
@@ -1129,11 +1176,14 @@ panel.addEventListener('dragend', () => {
 
 // ---------------- uploads ----------------
 const kindOf = (file) => (file.type.startsWith('image/') ? 'image' : file.type.startsWith('audio/') ? 'audio' : file.type.startsWith('video/') ? 'video' : '');
+const ACCEPTS = { image: ['image'], audio: ['audio'], video: ['video'], visual: ['image', 'video'], any: ['image', 'audio', 'video'] };
+const WANTED = { image: 'an image', audio: 'an audio file', video: 'a video', visual: 'an image or a video' };
 function upload(file, wanted, onProgress) {
   return new Promise((resolve, reject) => {
     let kind = kindOf(file);
     if (wanted === 'audio' && file.type === 'video/webm') kind = 'audio';
     if (!kind) return reject(new Error(`“${file.name}”: format not accepted.`));
+    if (!ACCEPTS[wanted].includes(kind)) return reject(new Error(`“${file.name}”: choose ${WANTED[wanted]}.`));
     const lim = S.quota?.limits?.[kind];
     if (lim && file.size > lim) return reject(new Error(`“${file.name}” is larger than ${fmtSize(lim)}.`));
     if (S.quota && S.quota.used + file.size > S.quota.quota) return reject(new Error('Personal space full: delete files to continue.'));
@@ -1165,27 +1215,42 @@ async function shrink(file) {
   } catch { return file; }
 }
 async function handleFiles(files, wanted, msgEl) {
-  let last = null;
+  let last = null; const done = []; const failed = [];
+  const say = (text, cls = 'msg') => { if (msgEl) { msgEl.className = cls; msgEl.textContent = text; } };
   for (const original of files) {
     const f = await shrink(original);
     try {
-      if (msgEl) { msgEl.className = 'msg'; msgEl.textContent = `Sending “${f.name}”…`; }
-      last = await upload(f, wanted, (pct) => { if (msgEl) msgEl.textContent = `Sending “${f.name}”: ${pct}%`; });
-      if (msgEl) { msgEl.className = 'msg ok'; msgEl.textContent = `“${f.name}” imported.`; }
-    } catch (err) {
-      if (msgEl) { msgEl.className = 'msg err'; msgEl.textContent = err.message; } else toast(err.message, true);
-    }
+      say(`Sending “${f.name}”…`);
+      last = await upload(f, wanted, (pct) => say(`Sending “${f.name}”: ${pct}%`));
+      done.push(f.name);
+    } catch (err) { failed.push(tr(err.message)); }
   }
+  // Every refusal stays readable, even when other files went through.
+  const ok = done.length > 1 ? tr(`${done.length} files imported.`) : done.length ? tr(`“${done[0]}” imported.`) : '';
+  if (failed.length) { if (msgEl) say([...failed, ok].filter(Boolean).join(' '), 'msg err'); else toast(failed.join(' '), true); } else say(ok, 'msg ok');
   return last;
+}
+// Files chosen or dropped, from the Media page or the picker window.
+async function importFiles(files, inp) {
+  const inPicker = !!inp.closest('#picker'); const waiting = pickerResolve;
+  const msg = inp.closest('.group, .sheet-body')?.querySelector('[data-upmsg]');
+  const m = await handleFiles(files, inp.dataset.upload, msg);
+  if (inPicker) {
+    // Window closed (or opened for something else) during the upload: the file is only kept in Media.
+    if (m && waiting && pickerResolve === waiting) { waiting(m.key); $('picker').close(); }
+    return;
+  }
+  if (S.panel !== 'media') return;
+  renderPanel();
+  const now = $('panel').querySelector('[data-upmsg]');
+  if (now && msg) { now.className = msg.className; now.textContent = msg.textContent; }
 }
 document.addEventListener('change', async (e) => {
   const inp = e.target.closest?.('[data-upload]');
   if (!inp || !inp.files.length) return;
-  const host = inp.closest('.group, .sheet-body');
-  const msg = host?.querySelector('[data-upmsg]');
-  const m = await handleFiles([...inp.files], inp.dataset.upload, msg);
-  if (inp.closest('#picker') && m) { pickerResolve?.(m.key); $('picker').close(); return; }
-  if (S.panel === 'media') { renderPanel(); const nm = $('panel').querySelector('[data-upmsg]'); if (nm && msg) { nm.className = msg.className; nm.textContent = msg.textContent; } }
+  const files = [...inp.files];
+  inp.value = ''; // the same file can be chosen again after an error
+  await importFiles(files, inp);
 });
 document.addEventListener('dragover', (e) => { const d = e.target.closest?.('[data-drop]'); if (d) { e.preventDefault(); d.classList.add('over'); } });
 document.addEventListener('dragleave', (e) => { e.target.closest?.('[data-drop]')?.classList.remove('over'); });
@@ -1194,10 +1259,7 @@ document.addEventListener('drop', async (e) => {
   if (!d || !e.dataTransfer?.files?.length) return;
   e.preventDefault();
   d.classList.remove('over');
-  const inp = d.querySelector('[data-upload]');
-  const m = await handleFiles([...e.dataTransfer.files], inp.dataset.upload, d.parentElement.querySelector('[data-upmsg]'));
-  if (d.closest('#picker') && m) { pickerResolve?.(m.key); $('picker').close(); return; }
-  if (S.panel === 'media') renderPanel();
+  await importFiles([...e.dataTransfer.files], d.querySelector('[data-upload]'));
 });
 
 // Settings import: checked by the same validator as the server, so a broken file cannot damage the card.

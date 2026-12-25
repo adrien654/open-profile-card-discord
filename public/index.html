@@ -27,7 +27,7 @@
     <div class="form-field" id="field">
       <label for="pw">Password</label>
       <div class="pw-wrap masked" id="pw-wrap">
-        <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus spellcheck="false">
+        <input id="pw" name="password" type="password" autocomplete="current-password" required autofocus spellcheck="false" aria-describedby="msg">
         <span class="pw-mask" id="pw-mask" aria-hidden="true"></span>
         <button class="pw-eye" type="button" id="pw-eye" aria-label="Show password" aria-pressed="false" title="Show password">
           <svg class="eye-open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -46,7 +46,7 @@
     </div>
     <div data-step="code" hidden>
       <p class="gate-lead">Code sent. It is valid for 15 minutes. Remember to check your spam folder.</p>
-      <div class="form-field"><label for="rs-code">Code received by e-mail</label><input id="rs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" spellcheck="false"></div>
+      <div class="form-field"><label for="rs-code">Code received by e-mail</label><input id="rs-code" inputmode="numeric" autocomplete="one-time-code" maxlength="10" spellcheck="false"></div>
       <div class="form-field"><label for="rs-new">New password</label><input id="rs-new" type="password" autocomplete="new-password" minlength="12"></div>
       <div class="form-field"><label for="rs-again">Confirm the new password</label><input id="rs-again" type="password" autocomplete="new-password" minlength="12"></div>
       <div class="gate-actions"><button class="btn-submit" type="submit">Change the password</button><button class="link-btn" type="button" data-back>Undo</button></div>

@@ -693,7 +693,6 @@
  "Password reset code": "Code de réinitialisation du mot de passe",
  "The e-mail could not be sent.": "L’e-mail n’a pas pu être envoyé.",
  "No pending request, or the code has expired.": "Aucune demande en cours, ou le code a expiré.",
- "Too many tries. Request a new code.": "Trop d’essais. Demandez un nouveau code.",
  "Wrong code. Request a new code.": "Code incorrect. Demandez un nouveau code.",
  "Profile not found.": "Profil introuvable.",
  "Invalid vote.": "Vote invalide.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Icône : {0}",
  "Gradient: {0}": "Dégradé : {0}",
  "Spotify content embedded: {0}": "Contenu Spotify intégré : {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "Un code à 6 chiffres a été envoyé à {0}. Il est valable 15 minutes.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "Un code à 8 chiffres a été envoyé à {0}. Il est valable 15 minutes.",
  "The code will be sent to {0}.": "Le code sera envoyé à {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓ pour changer de section)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Pochettes actives : {0} titres sur {1}. L’API Spotify refuse la demande, les titres viennent des pages publiques de Spotify (30 au maximum).",
@@ -801,5 +800,11 @@
  "Fox": "Renard",
  "Bear": "Ours",
  "Ghosts": "Fantômes",
- "Frame effects": "Effets des cadres"
+ "Frame effects": "Effets des cadres",
+ "Trying again automatically.": "Nouvel essai automatique.",
+ "{0} files imported.": "{0} fichiers importés.",
+ "“{0}”: choose an image.": "« {0} » : choisissez une image.",
+ "“{0}”: choose an audio file.": "« {0} » : choisissez un fichier audio.",
+ "“{0}”: choose a video.": "« {0} » : choisissez une vidéo.",
+ "“{0}”: choose an image or a video.": "« {0} » : choisissez une image ou une vidéo."
 }

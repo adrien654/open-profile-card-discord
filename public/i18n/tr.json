@@ -693,7 +693,6 @@
  "Password reset code": "Parola sıfırlama kodu",
  "The e-mail could not be sent.": "E-posta gönderilemedi.",
  "No pending request, or the code has expired.": "Bekleyen istek yok ya da kodun süresi doldu.",
- "Too many tries. Request a new code.": "Çok fazla deneme. Yeni kod iste.",
  "Wrong code. Request a new code.": "Yanlış kod. Yeni kod iste.",
  "Profile not found.": "Profil bulunamadı.",
  "Invalid vote.": "Geçersiz oy.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Simge: {0}",
  "Gradient: {0}": "Renk geçişi: {0}",
  "Spotify content embedded: {0}": "Gömülü Spotify içeriği: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "{0} adresine 6 haneli bir kod gönderildi. 15 dakika geçerli.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "{0} adresine 8 haneli bir kod gönderildi. 15 dakika geçerli.",
  "The code will be sent to {0}.": "Kod şu adrese gönderilecek: {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (bölüm değiştirmek için Alt+↑/↓)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Kapaklar etkin: {1} şarkıdan {0}. Spotify API isteği reddediyor; şarkılar Spotify’ın herkese açık sayfalarından geliyor (en çok 30).",
@@ -801,5 +800,11 @@
  "Fox": "Tilki",
  "Bear": "Ayı",
  "Ghosts": "Hayaletler",
- "Frame effects": "Çerçeve efektleri"
+ "Frame effects": "Çerçeve efektleri",
+ "Trying again automatically.": "Otomatik olarak yeniden denenecek.",
+ "{0} files imported.": "{0} dosya içe aktarıldı.",
+ "“{0}”: choose an image.": "“{0}”: bir görsel seç.",
+ "“{0}”: choose an audio file.": "“{0}”: bir ses dosyası seç.",
+ "“{0}”: choose a video.": "“{0}”: bir video seç.",
+ "“{0}”: choose an image or a video.": "“{0}”: bir görsel veya video seç."
 }

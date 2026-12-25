@@ -693,7 +693,6 @@
  "Password reset code": "पासवर्ड रीसेट कोड",
  "The e-mail could not be sent.": "ईमेल नहीं भेजा जा सका।",
  "No pending request, or the code has expired.": "कोई अनुरोध जारी नहीं, या कोड की अवधि समाप्त हो गई।",
- "Too many tries. Request a new code.": "बहुत सारी कोशिशें। नया कोड माँगें।",
  "Wrong code. Request a new code.": "ग़लत कोड। नया कोड माँगें।",
  "Profile not found.": "प्रोफ़ाइल नहीं मिली।",
  "Invalid vote.": "अमान्य वोट।",
@@ -762,7 +761,7 @@
  "Icon: {0}": "आइकन: {0}",
  "Gradient: {0}": "ग्रेडिएंट: {0}",
  "Spotify content embedded: {0}": "एम्बेड की गई Spotify सामग्री: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "{0} पर 6 अंकों का कोड भेजा गया। यह 15 मिनट तक मान्य है।",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "{0} पर 8 अंकों का कोड भेजा गया। यह 15 मिनट तक मान्य है।",
  "The code will be sent to {0}.": "कोड {0} पर भेजा जाएगा।",
  "{0} (Alt+↑/↓ to change section)": "{0} (अनुभाग बदलने के लिए Alt+↑/↓)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "कवर चालू: {1} में से {0} गाने। Spotify API अनुरोध ठुकरा रहा है, इसलिए गाने Spotify के सार्वजनिक पेजों से आते हैं (अधिकतम 30)।",
@@ -801,5 +800,11 @@
  "Fox": "लोमड़ी",
  "Bear": "भालू",
  "Ghosts": "भूत",
- "Frame effects": "फ़्रेम के प्रभाव"
+ "Frame effects": "फ़्रेम के प्रभाव",
+ "Trying again automatically.": "अपने आप फिर कोशिश होगी।",
+ "{0} files imported.": "{0} फ़ाइलें आयात हुईं।",
+ "“{0}”: choose an image.": "“{0}”: कोई इमेज चुनें।",
+ "“{0}”: choose an audio file.": "“{0}”: कोई ऑडियो फ़ाइल चुनें।",
+ "“{0}”: choose a video.": "“{0}”: कोई वीडियो चुनें।",
+ "“{0}”: choose an image or a video.": "“{0}”: कोई इमेज या वीडियो चुनें।"
 }

@@ -6,6 +6,7 @@
     "start": "node scripts/start.mjs",
     "dev": "node dev/server.mjs",
     "setup": "node scripts/setup-cloudflare.mjs",
+    "test": "node --test \"test/*.test.mjs\"",
     "check": "npx --yes wrangler@4 deploy --dry-run --outdir .wrangler/check",
     "db:migrate:remote": "npx --yes wrangler@4 d1 migrations apply DB --remote",
     "deploy": "npm run db:migrate:remote && npx --yes wrangler@4 deploy",
@@ -14,7 +15,7 @@
   "engines": {
     "node": ">=22.13"
   },
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Free, open-source, self-hosted profile card for Discord and bio links, with animated 3D frames, effects, music and a no-code dashboard in 15 languages.",
   "license": "GPL-3.0-only",
   "cloudflare": {

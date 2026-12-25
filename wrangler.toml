@@ -4,6 +4,8 @@ name = "card-discord"
 main = "src/worker.js"
 compatibility_date = "2026-11-01"
 workers_dev = true
+# Keeps older versions of the site offline (each one would otherwise stay reachable, with your real data).
+preview_urls = false
 # Your own domain (must already be on your Cloudflare account). Keep it before the first [section].
 # routes = [{ pattern = "example.com", custom_domain = true }]
 

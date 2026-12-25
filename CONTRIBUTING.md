@@ -1,6 +1,7 @@
 # Contributing
 
 Run the project locally with `npm run dev` (see the README). There is nothing to build.
+Run `npm test` before sending a change: it needs no dependency and uses its own temporary database.
 
 ## Fix or add a translation
 

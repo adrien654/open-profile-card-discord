@@ -168,7 +168,8 @@ const timeZone = (v) => {
 
 export function safeUrl(v) {
   if (typeof v !== 'string') return '';
-  const s = v.trim();
+  let s = v.trim();
+  if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#]|$)/i.test(s)) s = 'https://' + s; // "my-site.com" typed without https://
   if (!s || s.length > 500) return '';
   if (/^mailto:[^\s<>"]+@[^\s<>"]+$/i.test(s)) return s;
   try {
@@ -216,33 +217,55 @@ export function defaultProfile(username = '') {
   };
 }
 
-function cleanSectionData(type, d, m) {
+// Numbers of the poll answers: votes are stored under them. Polls saved before they existed use 0, 1, 2…
+function pollIds(v, n) {
+  const used = new Set();
+  return Array.from({ length: n }, (_, i) => {
+    let id = Array.isArray(v) ? v[i] : i;
+    if (!Number.isInteger(id) || id < 0 || id > 2e9 || used.has(id)) id = Math.max(-1, ...used, ...arr(v, 8).filter(Number.isInteger)) + 1;
+    used.add(id);
+    return id;
+  });
+}
+
+// drafts: unfinished entries are kept (dashboard). Visitors only get complete ones.
+function cleanSectionData(type, d, m, link, drafts) {
   d = obj(d);
+  const ready = (test) => (i) => drafts || test(i);
   switch (type) {
     case 'about': return { text: str(d.text, 2000) };
     case 'links': return { style: oneOf(d.style, ['grid', 'list'], 'list') };
     case 'gallery': return { items: arr(d.items, 24).map(obj).map((i) => ({ media: m(i.media), caption: line(i.caption, 120) })).filter((i) => i.media) };
     case 'music': return {};
-    case 'skills': return { items: arr(d.items, 30).map(obj).map((i) => ({ name: line(i.name, 40), level: int(i.level, 0, 100, 50) })).filter((i) => i.name) };
-    case 'projects': return { items: arr(d.items, 12).map(obj).map((i) => ({ title: line(i.title, 60), desc: str(i.desc, 300), url: safeUrl(i.url), media: m(i.media) })).filter((i) => i.title) };
-    case 'faq': return { items: arr(d.items, 20).map(obj).map((i) => ({ q: line(i.q, 160), a: str(i.a, 800) })).filter((i) => i.q) };
-    case 'contact': return { items: arr(d.items, 10).map(obj).map((i) => ({ label: line(i.label, 40), value: line(i.value, 120), url: safeUrl(i.url) })).filter((i) => i.label || i.value) };
-    case 'poll': return { question: line(d.question, 160), options: arr(d.options, 8).map((o) => line(o, 80)).filter(Boolean) };
+    case 'skills': return { items: arr(d.items, 30).map(obj).map((i) => ({ name: line(i.name, 40), level: int(i.level, 0, 100, 50) })).filter(ready((i) => i.name)) };
+    case 'projects': return { items: arr(d.items, 12).map(obj).map((i) => ({ title: line(i.title, 60), desc: str(i.desc, 300), url: link(i.url), media: m(i.media) })).filter(ready((i) => i.title)) };
+    case 'faq': return { items: arr(d.items, 20).map(obj).map((i) => ({ q: line(i.q, 160), a: str(i.a, 800) })).filter(ready((i) => i.q)) };
+    case 'contact': return { items: arr(d.items, 10).map(obj).map((i) => ({ label: line(i.label, 40), value: line(i.value, 120), url: link(i.url) })).filter(ready((i) => i.label || i.value)) };
+    case 'poll': {
+      const all = arr(d.options, 8).map((o) => line(o, 80)); const ids = pollIds(d.ids, all.length);
+      const keep = all.map((o, i) => i).filter((i) => drafts || all[i].trim());
+      return { question: line(d.question, 160), options: keep.map((i) => all[i]), ids: keep.map((i) => ids[i]) };
+    }
     case 'quiz': return {
       questions: arr(d.questions, 10).map(obj).map((q) => {
-        const options = arr(q.options, 6).map((o) => line(o, 80)).filter(Boolean);
-        return { q: line(q.q, 160), options, answer: int(q.answer, 0, Math.max(0, options.length - 1), 0) };
-      }).filter((q) => q.q && q.options.length >= 2),
+        const all = arr(q.options, 6).map((o) => line(o, 80));
+        const answer = int(q.answer, 0, Math.max(0, all.length - 1), 0);
+        // Empty answers are left out: the right one is found again at its new place (-1 if it is the empty one).
+        const keep = all.map((o, i) => i).filter((i) => drafts || all[i].trim());
+        return { q: line(q.q, 160), options: keep.map((i) => all[i]), answer: drafts ? answer : keep.indexOf(answer) };
+      }).filter(ready((q) => q.q && q.options.length >= 2 && q.answer >= 0)),
     };
     default: return {};
   }
 }
 
 // owned: Set of media keys belonging to the user (server side) or null (client side, pattern only).
-export function sanitizeProfile(input, username = '', owned = null) {
+// drafts: keeps unfinished links, questions, answers… so the owner finds them again. Never for visitors.
+export function sanitizeProfile(input, username = '', owned = null, { drafts = false } = {}) {
   const D = defaultProfile(username);
   const p = obj(input);
   const m = (v) => (typeof v === 'string' && MEDIA_RE.test(v) && (!owned || owned.has(v)) ? v : '');
+  const link = (v) => safeUrl(v) || (drafts ? line(v, 500).trim() : '');
 
   const card = obj(p.card);
   const seen = new Set();
@@ -266,11 +289,11 @@ export function sanitizeProfile(input, username = '', owned = null) {
       id: sid(l.id),
       kind: oneOf(l.kind, ['app', 'custom'], 'custom'),
       app: line(l.app, 24),
-      url: safeUrl(l.url),
+      url: link(l.url),
       label: line(l.label, 40),
       icon: line(l.icon, 24),
       iconMedia: m(l.iconMedia),
-    })).filter((l) => l.url),
+    })).filter((l) => drafts || l.url),
     card: {
       items,
       font: oneOf(card.font, FONT_NAMES, D.card.font),
@@ -390,7 +413,7 @@ export function sanitizeProfile(input, username = '', owned = null) {
     spotify: { type: spOk ? spo.type : '', id: spOk ? spo.id : '', compact: bool(spo.compact, false) },
     layout: { mode: oneOf(layout.mode, keys('layoutMode'), D.layout.mode), hint: bool(layout.hint, true) },
     sections: arr(p.sections, 20).map(obj).filter((s) => SECTION_TYPES.some(([t]) => t === s.type)).map((s) => ({
-      id: sid(s.id), type: s.type, title: line(s.title, 60), on: bool(s.on, true), data: cleanSectionData(s.type, s.data, m),
+      id: sid(s.id), type: s.type, title: line(s.title, 60), on: bool(s.on, true), data: cleanSectionData(s.type, s.data, m, link, drafts),
     })),
   };
 }

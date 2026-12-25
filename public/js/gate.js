@@ -1,6 +1,7 @@
 import { initI18n } from './i18n.js';
 
-initI18n();
+// The page stays hidden while it is translated, which cancels the field's autofocus.
+initI18n().then(() => { if (document.activeElement === document.body) pw.focus(); });
 const form = document.getElementById('gate');
 const pw = document.getElementById('pw');
 const msg = document.getElementById('msg');
@@ -32,7 +33,7 @@ let busy = false;
 let again = false;
 let tried = '';
 
-const setMsg = (text, cls = '') => { msg.className = 'msg' + (cls ? ' ' + cls : ''); msg.textContent = text; };
+const setMsg = (text, cls = '') => { msg.className = 'msg' + (cls ? ' ' + cls : ''); msg.textContent = text; pw.setAttribute('aria-invalid', String(cls === 'err')); };
 
 async function check(explicit) {
   const value = pw.value;

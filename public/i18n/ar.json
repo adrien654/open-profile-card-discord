@@ -693,7 +693,6 @@
  "Password reset code": "رمز إعادة ضبط كلمة المرور",
  "The e-mail could not be sent.": "تعذّر إرسال البريد.",
  "No pending request, or the code has expired.": "لا يوجد طلب قائم أو انتهت صلاحية الرمز.",
- "Too many tries. Request a new code.": "محاولات كثيرة. اطلب رمزًا جديدًا.",
  "Wrong code. Request a new code.": "رمز خاطئ. اطلب رمزًا جديدًا.",
  "Profile not found.": "الملف الشخصي غير موجود.",
  "Invalid vote.": "صوت غير صالح.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "الأيقونة: {0}",
  "Gradient: {0}": "التدرّج: {0}",
  "Spotify content embedded: {0}": "محتوى Spotify المضمَّن: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "أُرسل رمز من 6 أرقام إلى {0}. صالح لمدة 15 دقيقة.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "أُرسل رمز من 8 أرقام إلى {0}. صالح لمدة 15 دقيقة.",
  "The code will be sent to {0}.": "سيُرسل الرمز إلى {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓ للتنقل بين الأقسام)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "الأغلفة مفعّلة: {0} من {1} أغنية. ترفض واجهة Spotify الطلب، لذا تأتي الأغاني من صفحات Spotify العامة (30 كحد أقصى).",
@@ -801,5 +800,11 @@
  "Fox": "ثعلب",
  "Bear": "دب",
  "Ghosts": "أشباح",
- "Frame effects": "تأثيرات الإطارات"
+ "Frame effects": "تأثيرات الإطارات",
+ "Trying again automatically.": "ستُعاد المحاولة تلقائيًا.",
+ "{0} files imported.": "الملفات المستوردة: {0}.",
+ "“{0}”: choose an image.": "«{0}»: اختر صورة.",
+ "“{0}”: choose an audio file.": "«{0}»: اختر ملفًا صوتيًا.",
+ "“{0}”: choose a video.": "«{0}»: اختر فيديو.",
+ "“{0}”: choose an image or a video.": "«{0}»: اختر صورة أو فيديو."
 }

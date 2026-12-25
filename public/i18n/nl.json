@@ -693,7 +693,6 @@
  "Password reset code": "Code om het wachtwoord te resetten",
  "The e-mail could not be sent.": "De e-mail kon niet worden verzonden.",
  "No pending request, or the code has expired.": "Geen lopend verzoek, of de code is verlopen.",
- "Too many tries. Request a new code.": "Te veel pogingen. Vraag een nieuwe code aan.",
  "Wrong code. Request a new code.": "Onjuiste code. Vraag een nieuwe code aan.",
  "Profile not found.": "Profiel niet gevonden.",
  "Invalid vote.": "Ongeldige stem.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Pictogram: {0}",
  "Gradient: {0}": "Verloop: {0}",
  "Spotify content embedded: {0}": "Ingesloten Spotify-inhoud: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "Er is een code van 6 cijfers gestuurd naar {0}. Deze is 15 minuten geldig.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "Er is een code van 8 cijfers gestuurd naar {0}. Deze is 15 minuten geldig.",
  "The code will be sent to {0}.": "De code wordt gestuurd naar {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓ om van sectie te wisselen)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Hoezen actief: {0} van {1} nummers. De Spotify-API weigert het verzoek, dus de nummers komen van de openbare pagina’s van Spotify (maximaal 30).",
@@ -801,5 +800,11 @@
  "Fox": "Vos",
  "Bear": "Beer",
  "Ghosts": "Spoken",
- "Frame effects": "Kadereffecten"
+ "Frame effects": "Kadereffecten",
+ "Trying again automatically.": "Er wordt automatisch opnieuw geprobeerd.",
+ "{0} files imported.": "{0} bestanden geïmporteerd.",
+ "“{0}”: choose an image.": "“{0}”: kies een afbeelding.",
+ "“{0}”: choose an audio file.": "“{0}”: kies een audiobestand.",
+ "“{0}”: choose a video.": "“{0}”: kies een video.",
+ "“{0}”: choose an image or a video.": "“{0}”: kies een afbeelding of een video."
 }

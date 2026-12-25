@@ -693,7 +693,6 @@
  "Password reset code": "密码重置验证码",
  "The e-mail could not be sent.": "邮件发送失败。",
  "No pending request, or the code has expired.": "没有进行中的请求，或验证码已过期。",
- "Too many tries. Request a new code.": "尝试次数过多。请重新获取验证码。",
  "Wrong code. Request a new code.": "验证码错误。请重新获取验证码。",
  "Profile not found.": "未找到个人资料。",
  "Invalid vote.": "投票无效。",
@@ -762,7 +761,7 @@
  "Icon: {0}": "图标：{0}",
  "Gradient: {0}": "渐变：{0}",
  "Spotify content embedded: {0}": "已嵌入 Spotify 内容：{0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "6 位验证码已发送到 {0}，15 分钟内有效。",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "8 位验证码已发送到 {0}，15 分钟内有效。",
  "The code will be sent to {0}.": "验证码将发送到 {0}。",
  "{0} (Alt+↑/↓ to change section)": "{0}（Alt+↑/↓ 切换栏目）",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "封面已启用：{1} 首中的 {0} 首。Spotify API 拒绝了请求，因此曲目来自 Spotify 公开页面（最多 30 首）。",
@@ -801,5 +800,11 @@
  "Fox": "狐狸",
  "Bear": "熊",
  "Ghosts": "幽灵",
- "Frame effects": "边框特效"
+ "Frame effects": "边框特效",
+ "Trying again automatically.": "将自动重试。",
+ "{0} files imported.": "已导入 {0} 个文件。",
+ "“{0}”: choose an image.": "“{0}”：请选择图片。",
+ "“{0}”: choose an audio file.": "“{0}”：请选择音频文件。",
+ "“{0}”: choose a video.": "“{0}”：请选择视频。",
+ "“{0}”: choose an image or a video.": "“{0}”：请选择图片或视频。"
 }

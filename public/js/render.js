@@ -1,7 +1,7 @@
 import { FONTS, fontUrl, GRADIENTS, BADGES, OPTIONS, parseLyrics } from './schema.js';
 import { tr, lang } from './i18n.js';
 import { mountSpotify } from './spotify.js';
-import { svg, linkIconHtml, BADGE_ICONS, UI, LINK_ICONS } from './icons.js';
+import { svg, linkIconHtml, APPS, BADGE_ICONS, UI, LINK_ICONS } from './icons.js';
 import { playIntro, revealCard, startMotion, startCursor } from './effects.js';
 import { liquidGlass } from './liquid.js';
 import { startParticles, startBioFx } from './particles.js';
@@ -56,11 +56,12 @@ function badgesHtml(p) {
   }).join('')}</ul>`;
 }
 function linkHref(l) { return esc(l.url); }
+const linkLabel = (l) => l.label || (l.kind === 'app' && (APPS[l.app]?.name || l.app)) || l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 function linksHtml(p) {
   if (!p.links.length) return '';
   const style = p.card.linksStyle;
   return `<ul class="pf-links links-${style} lfx-${p.fx.links} idle-${p.fx.idle}">${p.links.map((l, i) => {
-    const label = l.label || (l.kind === 'app' ? l.app : l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''));
+    const label = linkLabel(l);
     return `<li style="--i:${i}"><a class="pf-link" href="${linkHref(l)}" target="_blank" rel="${LINK_REL}" ${style === 'icons' ? `data-tip="${esc(label)}" aria-label="${esc(label)}"` : ''}>
       ${linkIconHtml(l)}${style === 'buttons' ? `<span>${esc(label)}</span>` : ''}</a></li>`;
   }).join('')}</ul>`;
@@ -149,7 +150,7 @@ function sectionBody(s, p, polls) {
   switch (s.type) {
     case 'about': return d.text ? `<div class="pf-prose">${esc(d.text).split(/\n{2,}/).map((x) => `<p>${x}</p>`).join('')}</div>` : '';
     case 'links': return p.links.length ? `<ul class="pf-biglinks links-${d.style}">${p.links.map((l) => {
-      const label = l.label || l.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+      const label = linkLabel(l);
       return `<li><a href="${linkHref(l)}" target="_blank" rel="${LINK_REL}">${linkIconHtml(l)}<span>${esc(label)}</span>${svg(UI.external, 'ico ico-ext')}</a></li>`;
     }).join('')}</ul>` : '';
     case 'gallery': return d.items.length ? `<div class="pf-gallery">${d.items.map((i, n) => {
@@ -403,11 +404,12 @@ export function mountProfile(host, payload, opts = {}) {
         const st = polls[sec.id] || { counts: sec.data.options.map(() => 0), voted: null };
         st.counts[opt] += 1; st.voted = opt; polls[sec.id] = st; draw(); return;
       }
+      const failed = (text) => { el.querySelector('.pf-err')?.remove(); el.querySelector('.pf-poll-body').insertAdjacentHTML('beforeend', `<p class="pf-err" role="alert">${esc(text)}</p>`); };
       try {
         const r = await fetch(`/api/poll/${encodeURIComponent(payload.username)}/${sec.id}`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ option: opt }) });
         const j = await r.json();
-        if (r.ok) { Object.assign(polls, j.polls); draw(); } else el.querySelector('.pf-poll-body').insertAdjacentHTML('beforeend', `<p class="pf-err">${esc(tr(j.error || 'Could not vote.'))}</p>`);
-      } catch { /* offline */ }
+        if (r.ok) { Object.assign(polls, j.polls); draw(); } else failed(tr(j.error || 'Could not vote.'));
+      } catch { failed(tr('Vote not sent. Check your connection.')); }
     });
     draw();
   });
@@ -477,16 +479,18 @@ export function mountProfile(host, payload, opts = {}) {
       watch();
     });
   }
+  // The card is out of reach (keyboard, screen readers) while the welcome screen covers it.
+  const lock = (on) => { root.classList.toggle('is-locked', on); root.querySelector('.pf-scroll').inert = on; };
   function start(showIntro) {
     stopMotion(); stopMotion = () => {};
     root.querySelector('.pf-intro')?.remove();
     if (showIntro && p.intro.enabled) {
-      root.classList.add('is-locked');
+      lock(true);
       parts.pause?.(true); // the blurred welcome screen stays still: nothing to recompute behind it
       const intro = playIntro(root, p.intro, sig);
-      intro.then(() => { root.classList.remove('is-locked'); enter(true, true); });
+      intro.then(() => { lock(false); enter(true, true); });
     } else {
-      root.classList.remove('is-locked');
+      lock(false);
       enter(false, animateReveal);
     }
   }

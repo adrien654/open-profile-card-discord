@@ -10,7 +10,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/worker.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const dataDir = path.join(root, '.dev-data');
+const dataDir = process.env.DEV_DATA_DIR ? path.resolve(process.env.DEV_DATA_DIR) : path.join(root, '.dev-data');
 const mediaDir = path.join(dataDir, 'media');
 await mkdir(mediaDir, { recursive: true });
 
@@ -24,7 +24,7 @@ if (existsSync(varsFile)) {
   }
 }
 // Environment variables override .dev.vars for these keys (handy for one-off tests).
-for (const k of ['HASH_SALT']) if (process.env[k]) vars[k] = process.env[k];
+for (const k of ['HASH_SALT', 'OWNER_PASSWORD', 'OWNER_SLUG', 'CONFIRM_EMAILS']) if (process.env[k]) vars[k] = process.env[k];
 
 // ---- D1 shim ----
 const sqlite = new DatabaseSync(path.join(dataDir, 'dev.sqlite'));
@@ -86,7 +86,8 @@ const MEDIA = {
 const pub = path.join(root, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp', '.ico': 'image/x-icon', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json' };
 async function fileFor(p) {
-  const clean = path.normalize(decodeURIComponent(p)).replace(/^([/\\])+/, '');
+  let clean;
+  try { clean = path.normalize(decodeURIComponent(p)).replace(/^([/\\])+/, ''); } catch { return null; } // malformed address: no such file
   const candidates = clean === '' || clean === '.' ? ['index.html'] : [clean, clean + '.html', path.join(clean, 'index.html')];
   for (const c of candidates) {
     const full = path.join(pub, c);
@@ -109,17 +110,16 @@ const STATIC_HEADERS = readFileSync(path.join(pub, '_headers'), 'utf8').split(/\
   .filter((l) => /^\s+\S/.test(l)).map((l) => { const i = l.indexOf(':'); return [l.slice(0, i).trim(), l.slice(i + 1).trim()]; });
 
 // ---- e-mail shim: messages are written to .dev-data/outbox instead of being sent ----
-const MAILER = {
-  async devSend(from, to, raw) {
-    const dir = path.join(dataDir, 'outbox');
-    await mkdir(dir, { recursive: true });
-    const f = path.join(dir, Date.now() + '.eml');
-    await writeFile(f, raw);
-    console.log('[mail] message for ' + to + ' written to ' + f);
-  },
-};
+let mailNo = 0;
+async function DEV_SEND_MAIL(from, to, raw) {
+  const dir = path.join(dataDir, 'outbox');
+  await mkdir(dir, { recursive: true });
+  const f = path.join(dir, `${Date.now()}-${++mailNo}.eml`); // numbered: two messages can leave in the same millisecond
+  await writeFile(f, raw);
+  console.log('[mail] message for ' + to + ' written to ' + f);
+}
 // NO_R2=1 npm run dev: files go to the database, like a site without R2.
-const env = { DB, ...(process.env.NO_R2 ? {} : { MEDIA }), ASSETS, MAILER, MAIL_FROM: 'noreply@localhost.test', R2_MAX_BYTES: '8000000000', R2_MAX_WRITES_MONTH: '800000', R2_MAX_READS_MONTH: '8000000', USER_QUOTA_BYTES: '60000000', ...vars };
+const env = { DB, ...(process.env.NO_R2 ? {} : { MEDIA }), ASSETS, MAILER: {}, DEV_SEND_MAIL, MAIL_FROM: 'noreply@localhost.test', R2_MAX_BYTES: '8000000000', R2_MAX_WRITES_MONTH: '800000', R2_MAX_READS_MONTH: '8000000', USER_QUOTA_BYTES: '60000000', ...vars };
 const ctx = { waitUntil: (p) => Promise.resolve(p).catch(() => {}) };
 const PORT = Number(process.env.PORT) || 8787;
 
@@ -147,6 +147,7 @@ http.createServer(async (req, res) => {
     response.headers.forEach((v, k) => { if (k !== 'set-cookie') out[k] = v; });
     const cookies = response.headers.getSetCookie();
     if (cookies.length) out['set-cookie'] = cookies;
+    if (hasBody && !req.complete) out.connection = 'close'; // body refused before its end: this connection cannot be reused
     res.writeHead(response.status, out);
     if (response.body && req.method !== 'HEAD') res.end(Buffer.from(await response.arrayBuffer()));
     else res.end();
@@ -154,4 +155,4 @@ http.createServer(async (req, res) => {
     console.error(e);
     res.writeHead(500); res.end('Dev server error');
   }
-}).listen(PORT, () => console.log(`Card (local) : http://localhost:${PORT}`));
+}).listen(PORT, '127.0.0.1', () => console.log(`Card (local) : http://localhost:${PORT}`));

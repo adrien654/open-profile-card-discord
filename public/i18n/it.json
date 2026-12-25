@@ -693,7 +693,6 @@
  "Password reset code": "Codice per reimpostare la password",
  "The e-mail could not be sent.": "Impossibile inviare l’e-mail.",
  "No pending request, or the code has expired.": "Nessuna richiesta in corso, o il codice è scaduto.",
- "Too many tries. Request a new code.": "Troppi tentativi. Richiedi un nuovo codice.",
  "Wrong code. Request a new code.": "Codice errato. Richiedi un nuovo codice.",
  "Profile not found.": "Profilo non trovato.",
  "Invalid vote.": "Voto non valido.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Icona: {0}",
  "Gradient: {0}": "Sfumatura: {0}",
  "Spotify content embedded: {0}": "Contenuto Spotify incorporato: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "Un codice di 6 cifre è stato inviato a {0}. È valido 15 minuti.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "Un codice di 8 cifre è stato inviato a {0}. È valido 15 minuti.",
  "The code will be sent to {0}.": "Il codice sarà inviato a {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓ per cambiare sezione)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Copertine attive: {0} brani su {1}. L’API di Spotify rifiuta la richiesta, quindi i brani vengono dalle pagine pubbliche di Spotify (massimo 30).",
@@ -801,5 +800,11 @@
  "Fox": "Volpe",
  "Bear": "Orso",
  "Ghosts": "Fantasmi",
- "Frame effects": "Effetti delle cornici"
+ "Frame effects": "Effetti delle cornici",
+ "Trying again automatically.": "Nuovo tentativo automatico.",
+ "{0} files imported.": "{0} file importati.",
+ "“{0}”: choose an image.": "«{0}»: scegli un’immagine.",
+ "“{0}”: choose an audio file.": "«{0}»: scegli un file audio.",
+ "“{0}”: choose a video.": "«{0}»: scegli un video.",
+ "“{0}”: choose an image or a video.": "«{0}»: scegli un’immagine o un video."
 }

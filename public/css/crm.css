@@ -29,8 +29,8 @@ html[data-theme="light"] {
   --edge: #d3d0c9;
   --edge-2: #c2beb6;
   --text: #34322f;
-  --muted: #6d6a65;
-  --faint: #8c8882;
+  --muted: #62605b;
+  --faint: #66635e;
   --accent: #58554f;
   --on-accent: #f4f3ef;
   --ok: #2e8b57;
@@ -179,8 +179,8 @@ html[data-theme="dark"] .theme-moon { opacity: 1; transform: none; }
 .chip .ico { width: 15px; height: 15px; }
 
 /* lists */
-.list { display: grid; gap: 8px; }
-.item { display: grid; gap: 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--edge); }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.item { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--edge); }
 .item.dragging { opacity: .5; }
 .item.drop-target { border-color: var(--accent); }
 .item-head { display: flex; align-items: center; gap: 8px; min-width: 0; }
@@ -350,8 +350,11 @@ dialog.sheet::backdrop { background: color-mix(in srgb, #000 70%, transparent); 
 .find-empty { margin: 6px 8px; color: var(--muted); font-size: 12px; }
 .flash { animation: crm-flash 1.8s ease; }
 @keyframes crm-flash { 0%, 35% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 2px transparent; } }
-@media (max-width: 1280px) { .topbar .crumbs { display: none; } .find { margin: 0 8px 0 0; min-width: 120px; } }
+/* The bar shares its width with the preview: the page name (already in the menu and the title) goes first. */
+@media (max-width: 1800px) { .topbar .crumbs { display: none; } .find { margin: 0 8px 0 0; min-width: 96px; } }
 @media (max-width: 960px) { .find { margin: 0 6px; max-width: none; } }
+@media (max-width: 430px) { .topbar { gap: 4px; padding: 0 10px; } .topbar .spacer { display: none; } .find { min-width: 0; margin: 0; } .topbar .icon-btn { width: 36px; } .item-head { gap: 4px; } }
+@media (max-width: 360px) { .item-head { flex-wrap: wrap; justify-content: flex-end; } .item-head .grow { flex: 1 1 calc(100% - 70px); } }
 
 /* Password change (Compte) */
 .pw-form { display: flex; flex-direction: column; gap: 12px; max-width: 420px; }

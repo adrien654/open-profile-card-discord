@@ -693,7 +693,6 @@
  "Password reset code": "Kod resetowania hasła",
  "The e-mail could not be sent.": "Nie udało się wysłać e-maila.",
  "No pending request, or the code has expired.": "Brak aktywnego żądania lub kod wygasł.",
- "Too many tries. Request a new code.": "Za dużo prób. Poproś o nowy kod.",
  "Wrong code. Request a new code.": "Nieprawidłowy kod. Poproś o nowy kod.",
  "Profile not found.": "Nie znaleziono profilu.",
  "Invalid vote.": "Nieprawidłowy głos.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Ikona: {0}",
  "Gradient: {0}": "Gradient: {0}",
  "Spotify content embedded: {0}": "Osadzona treść Spotify: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "Wysłano 6-cyfrowy kod na {0}. Jest ważny 15 minut.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "Wysłano 8-cyfrowy kod na {0}. Jest ważny 15 minut.",
  "The code will be sent to {0}.": "Kod zostanie wysłany na {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓, aby zmienić sekcję)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Okładki aktywne: {0} z {1} utworów. API Spotify odrzuca żądanie, więc utwory pochodzą z publicznych stron Spotify (najwyżej 30).",
@@ -801,5 +800,11 @@
  "Fox": "Lis",
  "Bear": "Miś",
  "Ghosts": "Duchy",
- "Frame effects": "Efekty ramek"
+ "Frame effects": "Efekty ramek",
+ "Trying again automatically.": "Automatyczna ponowna próba.",
+ "{0} files imported.": "Zaimportowane pliki: {0}.",
+ "“{0}”: choose an image.": "„{0}”: wybierz obraz.",
+ "“{0}”: choose an audio file.": "„{0}”: wybierz plik audio.",
+ "“{0}”: choose a video.": "„{0}”: wybierz film.",
+ "“{0}”: choose an image or a video.": "„{0}”: wybierz obraz lub film."
 }

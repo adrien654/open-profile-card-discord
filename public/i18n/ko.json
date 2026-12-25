@@ -693,7 +693,6 @@
  "Password reset code": "비밀번호 재설정 코드",
  "The e-mail could not be sent.": "이메일을 보낼 수 없습니다.",
  "No pending request, or the code has expired.": "진행 중인 요청이 없거나 코드가 만료되었습니다.",
- "Too many tries. Request a new code.": "시도가 너무 많습니다. 새 코드를 요청하세요.",
  "Wrong code. Request a new code.": "코드가 틀렸습니다. 새 코드를 요청하세요.",
  "Profile not found.": "프로필을 찾을 수 없습니다.",
  "Invalid vote.": "잘못된 투표입니다.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "아이콘: {0}",
  "Gradient: {0}": "그라데이션: {0}",
  "Spotify content embedded: {0}": "삽입된 Spotify 콘텐츠: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "6자리 코드를 {0}(으)로 보냈습니다. 15분간 유효합니다.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "8자리 코드를 {0}(으)로 보냈습니다. 15분간 유효합니다.",
  "The code will be sent to {0}.": "코드는 {0}(으)로 전송됩니다.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓로 섹션 이동)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "커버 사용 중: {1}곡 중 {0}곡. Spotify API가 요청을 거부하여 Spotify 공개 페이지에서 곡을 가져옵니다(최대 30곡).",
@@ -801,5 +800,11 @@
  "Fox": "여우",
  "Bear": "곰",
  "Ghosts": "유령",
- "Frame effects": "프레임 효과"
+ "Frame effects": "프레임 효과",
+ "Trying again automatically.": "자동으로 다시 시도합니다.",
+ "{0} files imported.": "파일 {0}개를 가져왔습니다.",
+ "“{0}”: choose an image.": "‘{0}’: 이미지를 선택하세요.",
+ "“{0}”: choose an audio file.": "‘{0}’: 오디오 파일을 선택하세요.",
+ "“{0}”: choose a video.": "‘{0}’: 동영상을 선택하세요.",
+ "“{0}”: choose an image or a video.": "‘{0}’: 이미지 또는 동영상을 선택하세요."
 }

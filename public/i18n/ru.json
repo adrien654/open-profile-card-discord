@@ -693,7 +693,6 @@
  "Password reset code": "Код сброса пароля",
  "The e-mail could not be sent.": "Не удалось отправить письмо.",
  "No pending request, or the code has expired.": "Нет активного запроса, или срок кода истёк.",
- "Too many tries. Request a new code.": "Слишком много попыток. Запросите новый код.",
  "Wrong code. Request a new code.": "Неверный код. Запросите новый код.",
  "Profile not found.": "Профиль не найден.",
  "Invalid vote.": "Неверный голос.",
@@ -762,7 +761,7 @@
  "Icon: {0}": "Иконка: {0}",
  "Gradient: {0}": "Градиент: {0}",
  "Spotify content embedded: {0}": "Встроено из Spotify: {0}",
- "A 6-digit code was sent to {0}. It is valid for 15 minutes.": "Код из 6 цифр отправлен на {0}. Он действует 15 минут.",
+ "An 8-digit code was sent to {0}. It is valid for 15 minutes.": "Код из 8 цифр отправлен на {0}. Он действует 15 минут.",
  "The code will be sent to {0}.": "Код будет отправлен на {0}.",
  "{0} (Alt+↑/↓ to change section)": "{0} (Alt+↑/↓ — сменить раздел)",
  "Covers active: {0} of {1} tracks. The Spotify API refuses the request, so the tracks come from Spotify’s public pages (30 at most).": "Обложки включены: {0} из {1}. API Spotify отклоняет запрос, поэтому треки берутся с публичных страниц Spotify (не более 30).",
@@ -801,5 +800,11 @@
  "Fox": "Лиса",
  "Bear": "Медведь",
  "Ghosts": "Призраки",
- "Frame effects": "Эффекты рамок"
+ "Frame effects": "Эффекты рамок",
+ "Trying again automatically.": "Повторная попытка будет автоматической.",
+ "{0} files imported.": "Загружено файлов: {0}.",
+ "“{0}”: choose an image.": "«{0}»: выберите изображение.",
+ "“{0}”: choose an audio file.": "«{0}»: выберите аудиофайл.",
+ "“{0}”: choose a video.": "«{0}»: выберите видео.",
+ "“{0}”: choose an image or a video.": "«{0}»: выберите изображение или видео."
 }
